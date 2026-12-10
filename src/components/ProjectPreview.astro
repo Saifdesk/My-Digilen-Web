@@ -1,0 +1,1332 @@
+---
+import type { ProjectItem } from '../data/projects';
+
+export interface Props {
+  slug: ProjectItem['slug'];
+  variant?: 'desktop' | 'mobile';
+  interactive?: boolean;
+}
+
+const { slug, variant = 'desktop', interactive = false } = Astro.props;
+
+const domainLabels: Record<string, string> = {
+  'corporate-business-website': 'https://vanguardadvisory.in',
+  'gym-fitness-website': 'https://ironbasefitness.in',
+  'restaurant-cafe-website': 'https://verdantbistro.in',
+  'interior-design-studio-website': 'https://atelierkora.in',
+  'educational-academy-website': 'https://meridianacademy.in',
+};
+
+const domain = domainLabels[slug] ?? 'https://concept-preview.in';
+const scrollContainerHeight = interactive
+  ? 'h-[440px] sm:h-[490px] lg:h-[520px] overflow-y-auto overscroll-contain'
+  : 'overflow-hidden';
+---
+
+{
+  variant === 'desktop' ? (
+    <div
+      class="demo-browser-frame w-full rounded-lg border border-outline-variant bg-surface overflow-hidden flex flex-col shadow-[0_6px_22px_-6px_rgba(16,28,50,0.14)]"
+      aria-hidden={interactive ? undefined : 'true'}
+      inert={!interactive ? true : undefined}
+      data-demo-slug={slug}
+      data-demo-variant="desktop"
+    >
+      {/* Realistic Browser Chrome */}
+      <div class="h-8 px-3 bg-surface-container border-b border-outline-variant flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#F87171]" />
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
+          <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+        </div>
+        <div class="px-3 py-0.5 rounded-full bg-surface border border-outline-variant font-mono text-[10px] text-on-surface-variant flex items-center gap-1.5 min-w-0 max-w-[66%]">
+          <span class="material-symbols-outlined text-[11px] text-[#16A34A] shrink-0" aria-hidden="true">lock</span>
+          <span class="truncate">{domain}</span>
+        </div>
+        <span class="font-mono text-[8.5px] px-1.5 py-0.5 rounded bg-surface border border-outline-variant text-on-surface-variant shrink-0">
+          {interactive ? 'LIVE SCROLL' : 'DEMO'}
+        </span>
+      </div>
+
+      {/* Desktop Website Viewport */}
+      <div class={`demo-scroll-viewport relative bg-white text-left ${scrollContainerHeight}`}>
+        {/* 1. CORPORATE BUSINESS WEBSITE — VANGUARD ADVISORY */}
+        {slug === 'corporate-business-website' && (
+          <div class="flex flex-col text-[#101C32]">
+            <header class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm px-4 py-2.5 border-b border-[#E5E9F0] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-sm bg-[#101C32] flex items-center justify-center text-[8px] font-bold text-white">V</span>
+                <span class="text-[11px] font-bold tracking-tight">Vanguard Advisory</span>
+              </div>
+              <nav class="hidden sm:flex items-center gap-3 text-[9.5px] text-[#667085] font-medium" aria-label="Demo Navigation">
+                <button type="button" data-demo-scroll="corp-services" class="hover:text-[#101C32] font-semibold text-[#101C32]">Services</button>
+                <button type="button" data-demo-scroll="corp-industries" class="hover:text-[#101C32]">Industries</button>
+                <button type="button" data-demo-scroll="corp-approach" class="hover:text-[#101C32]">Approach</button>
+                <button type="button" data-demo-scroll="corp-contact" class="px-2.5 py-1 rounded bg-[#2864D8] text-white font-semibold hover:bg-[#1157CB]">Book Call</button>
+              </nav>
+            </header>
+
+            <section class="px-4 py-4 bg-[#F8FAFC] border-b border-[#E5E9F0] grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
+              <div class="sm:col-span-7 flex flex-col gap-1.5">
+                <span class="text-[8px] font-mono uppercase tracking-wider text-[#2864D8] font-semibold">
+                  Corporate &amp; Financial Advisory
+                </span>
+                <p class="text-[15px] sm:text-[17px] leading-tight font-bold text-[#101C32]">
+                  Practical Strategy for Growing Enterprises.
+                </p>
+                <p class="text-[9.5px] leading-relaxed text-[#475569]">
+                  Structured operational planning, quarterly governance, and expansion advisory for mid-market companies.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" data-demo-scroll="corp-contact" class="px-3 py-1.5 rounded bg-[#2864D8] text-white text-[9px] font-semibold">
+                    Schedule Consultation
+                  </button>
+                  <button type="button" data-demo-scroll="corp-services" class="px-3 py-1.5 rounded border border-[#CBD5E1] bg-white text-[#101C32] text-[9px] font-semibold">
+                    Explore Practice
+                  </button>
+                </div>
+              </div>
+              <div class="sm:col-span-5">
+                <div class="bg-[#101C32] text-white rounded-md p-3 flex flex-col gap-2 shadow-sm">
+                  <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
+                    <span class="text-[8px] font-mono text-[#93C5FD]">QUARTERLY SNAPSHOT</span>
+                    <span class="w-2 h-2 rounded-full bg-[#34D399]" />
+                  </div>
+                  <svg viewBox="0 0 220 68" class="w-full h-12" aria-hidden="true">
+                    <rect x="6" y="38" width="22" height="26" rx="3" fill="#253552" />
+                    <rect x="38" y="29" width="22" height="35" rx="3" fill="#253552" />
+                    <rect x="70" y="22" width="22" height="42" rx="3" fill="#2864D8" />
+                    <rect x="102" y="16" width="22" height="48" rx="3" fill="#3B82F6" />
+                    <rect x="134" y="9" width="22" height="55" rx="3" fill="#60A5FA" />
+                    <rect x="166" y="4" width="22" height="60" rx="3" fill="#93C5FD" />
+                    <path d="M16 36 L48 27 L80 20 L112 14 L144 8 L176 4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <div class="grid grid-cols-2 gap-2 text-[8.5px] border-t border-white/15 pt-1.5">
+                    <div>
+                      <span class="text-white/65 block text-[7.5px]">Focus</span>
+                      <span class="font-semibold">SME &amp; Mid-Market</span>
+                    </div>
+                    <div>
+                      <span class="text-white/65 block text-[7.5px]">Deliverables</span>
+                      <span class="font-semibold">Board Reports</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="corp-services" class="px-4 py-3.5 bg-white grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-b border-[#E5E9F0]">
+              <div class="p-2.5 rounded-md bg-[#F4F6F9] border border-[#E5E9F0] flex flex-col gap-1">
+                <span class="font-mono text-[7.5px] text-[#2864D8]">01 / GOVERNANCE</span>
+                <p class="text-[10px] font-bold text-[#101C32]">Tax &amp; Compliance</p>
+                <p class="text-[8.5px] text-[#667085] leading-snug">Quarterly audits and statutory clarity.</p>
+              </div>
+              <div class="p-2.5 rounded-md bg-[#F4F6F9] border border-[#E5E9F0] flex flex-col gap-1">
+                <span class="font-mono text-[7.5px] text-[#2864D8]">02 / STRATEGY</span>
+                <p class="text-[10px] font-bold text-[#101C32]">Advisory Planning</p>
+                <p class="text-[8.5px] text-[#667085] leading-snug">Margin modeling and capital allocation.</p>
+              </div>
+              <div class="p-2.5 rounded-md bg-[#F4F6F9] border border-[#E5E9F0] flex flex-col gap-1">
+                <span class="font-mono text-[7.5px] text-[#2864D8]">03 / OPERATIONS</span>
+                <p class="text-[10px] font-bold text-[#101C32]">Scale Readiness</p>
+                <p class="text-[8.5px] text-[#667085] leading-snug">Process alignment for regional teams.</p>
+              </div>
+            </section>
+
+            {interactive && (
+              <>
+                <section id="corp-industries" class="px-4 py-4 bg-[#F8FAFC] border-b border-[#E5E9F0] flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between">
+                    <p class="text-[11.5px] font-bold text-[#101C32]">Sectors We Advise</p>
+                    <span class="text-[8.5px] font-mono text-[#667085]">INDIA &amp; GLOBAL</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[9px]">
+                    <div class="p-2.5 bg-white rounded border border-[#E5E9F0] font-semibold">Manufacturing</div>
+                    <div class="p-2.5 bg-white rounded border border-[#E5E9F0] font-semibold">Retail Chains</div>
+                    <div class="p-2.5 bg-white rounded border border-[#E5E9F0] font-semibold">B2B Logistics</div>
+                    <div class="p-2.5 bg-white rounded border border-[#E5E9F0] font-semibold">Growth Startups</div>
+                  </div>
+                </section>
+
+                <section id="corp-approach" class="px-4 py-4 bg-white border-b border-[#E5E9F0] flex flex-col gap-2.5">
+                  <p class="text-[11.5px] font-bold text-[#101C32]">Three-Step Engagement Model</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[9px] text-[#475569]">
+                    <div class="p-3 rounded border border-[#E5E9F0]">
+                      <strong class="text-[#101C32] block mb-0.5">1. Diagnostic Review</strong>
+                      Audit existing workflows, vendor terms, and margin leaks.
+                    </div>
+                    <div class="p-3 rounded border border-[#E5E9F0]">
+                      <strong class="text-[#101C32] block mb-0.5">2. Roadmap Setup</strong>
+                      Establish quarterly reporting metrics and team accountability.
+                    </div>
+                    <div class="p-3 rounded border border-[#E5E9F0]">
+                      <strong class="text-[#101C32] block mb-0.5">3. Ongoing Advisory</strong>
+                      Monthly executive leadership check-ins during expansion.
+                    </div>
+                  </div>
+                </section>
+
+                <section class="px-4 py-4 bg-[#F8FAFC] border-b border-[#E5E9F0] flex flex-col gap-2">
+                  <p class="text-[11.5px] font-bold text-[#101C32]">Board &amp; Leadership Briefings</p>
+                  <p class="text-[9px] text-[#475569] leading-relaxed">
+                    Concise monthly packs built for founders, CFOs, and operating partners so decisions rely on clean, current figures rather than scattered spreadsheets.
+                  </p>
+                </section>
+
+                <section id="corp-contact" class="px-4 py-5 bg-[#101C32] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[12px] font-bold">Ready for an Executive Review?</p>
+                    <p class="text-[9.5px] text-white/75">Book a structured 30-minute discovery consultation.</p>
+                    <p class="demo-action-feedback hidden text-[9px] text-[#93C5FD] mt-1 font-medium">
+                      Demo note: Consultation request modal preview triggered.
+                    </p>
+                  </div>
+                  <button type="button" class="demo-action-btn px-3.5 py-1.5 rounded bg-[#2864D8] hover:bg-[#1157CB] text-white text-[9.5px] font-semibold w-fit">
+                    Request Consultation
+                  </button>
+                </section>
+
+                <footer class="px-4 py-3 bg-[#0B1424] text-white/60 text-[8.5px] flex items-center justify-between">
+                  <span>© Vanguard Advisory LLP (Demo Concept)</span>
+                  <span>Mumbai · Bengaluru</span>
+                </footer>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* 2. GYM & FITNESS WEBSITE — IRONBASE CLUB */}
+        {slug === 'gym-fitness-website' && (
+          <div class="flex flex-col bg-[#0F172A] text-white">
+            <header class="sticky top-0 z-10 bg-[#0F172A]/95 backdrop-blur-sm px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-sm bg-[#EA580C] flex items-center justify-center text-[8px] font-extrabold">IB</span>
+                <span class="text-[11px] font-extrabold tracking-wide uppercase">Ironbase Club</span>
+              </div>
+              <nav class="hidden sm:flex items-center gap-3 text-[9.5px] text-gray-300" aria-label="Demo Navigation">
+                <button type="button" data-demo-scroll="gym-tracks" class="hover:text-white">Programs</button>
+                <button type="button" data-demo-scroll="gym-schedule" class="hover:text-white">Facilities</button>
+                <button type="button" data-demo-scroll="gym-plans" class="hover:text-white">Plans</button>
+                <button type="button" data-demo-scroll="gym-trial" class="px-2.5 py-1 rounded bg-[#EA580C] text-white font-bold">Free Trial</button>
+              </nav>
+            </header>
+
+            <section class="relative px-4 py-4 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] border-b border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center overflow-hidden">
+              <div class="sm:col-span-7 flex flex-col gap-1.5">
+                <span class="text-[8px] font-bold uppercase tracking-widest text-[#FB923C]">
+                  Strength &amp; Conditioning Club
+                </span>
+                <p class="text-[15px] sm:text-[17px] leading-tight font-extrabold uppercase tracking-tight">
+                  Train With Structure. Build Lasting Strength.
+                </p>
+                <p class="text-[9.5px] text-gray-300 leading-relaxed">
+                  Small-group strength sessions, athletic turf zones, and mobility coaching from 05:30 AM daily.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" data-demo-scroll="gym-trial" class="px-3 py-1.5 rounded bg-[#EA580C] text-white text-[9px] font-bold">
+                    Book 3-Day Trial Pass
+                  </button>
+                  <button type="button" data-demo-scroll="gym-plans" class="px-3 py-1.5 rounded border border-white/25 bg-white/5 text-white text-[9px]">
+                    View Plans
+                  </button>
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 bg-[#111827] border border-white/15 rounded-md p-3 flex flex-col gap-2 shadow-md">
+                <div class="flex items-center justify-between">
+                  <span class="text-[8px] font-mono text-[#FB923C]">TODAY&apos;S CLASSES</span>
+                  {interactive && (
+                    <div class="flex gap-1 text-[8px]">
+                      <button type="button" data-gym-shift="am" class="gym-shift-btn px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">AM</button>
+                      <button type="button" data-gym-shift="pm" class="gym-shift-btn px-1.5 py-0.5 rounded bg-white/10 text-gray-300">PM</button>
+                    </div>
+                  )}
+                </div>
+                <div class="gym-shift-am flex flex-col gap-1.5 text-[8.5px]">
+                  <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                    <span>06:30 Morning HIIT</span>
+                    <span class="text-[#FB923C] font-semibold">45 min</span>
+                  </div>
+                  <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                    <span>08:00 Barbell Club</span>
+                    <span class="text-[#FB923C] font-semibold">60 min</span>
+                  </div>
+                  <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                    <span>10:00 Mobility Flow</span>
+                    <span class="text-[#FB923C] font-semibold">45 min</span>
+                  </div>
+                </div>
+                {interactive && (
+                  <div class="gym-shift-pm hidden flex-col gap-1.5 text-[8.5px]">
+                    <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                      <span>17:30 Kettlebell Lab</span>
+                      <span class="text-[#FB923C] font-semibold">45 min</span>
+                    </div>
+                    <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                      <span>19:00 Strength Base</span>
+                      <span class="text-[#FB923C] font-semibold">60 min</span>
+                    </div>
+                    <div class="flex justify-between bg-white/10 px-2.5 py-1 rounded">
+                      <span>20:30 Core &amp; Stretch</span>
+                      <span class="text-[#FB923C] font-semibold">40 min</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+
+            <section id="gym-tracks" class="px-4 py-5 bg-white text-[#111827] grid grid-cols-3 gap-2.5 border-b border-gray-200">
+              <div class="p-3 rounded border border-gray-200">
+                <p class="text-[9.5px] font-bold">Open Gym Floor</p>
+                <p class="text-[8.5px] text-gray-600 mt-0.5">05:30 – 22:00 daily access</p>
+              </div>
+              <div class="p-3 rounded border border-[#EA580C] bg-[#FFF7ED]">
+                <p class="text-[9.5px] font-bold text-[#C2410C]">Small Group</p>
+                <p class="text-[8.5px] text-gray-700 mt-0.5">Coach-led strength batches</p>
+              </div>
+              <div class="p-3 rounded border border-gray-200">
+                <p class="text-[9.5px] font-bold">1-on-1 Coaching</p>
+                <p class="text-[8.5px] text-gray-600 mt-0.5">Custom form &amp; progression</p>
+              </div>
+            </section>
+
+            {interactive && (
+              <>
+                <section id="gym-schedule" class="px-4 py-6 bg-[#F8FAFC] text-[#111827] border-b border-gray-200 flex flex-col gap-3">
+                  <p class="text-[12px] font-extrabold uppercase">Dedicated Training Zones</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[9.5px]">
+                    <div class="p-3.5 bg-white rounded border border-gray-200">
+                      <strong class="block text-[#EA580C] mb-1">Zone A — Strength &amp; Lifting Bays</strong>
+                      6 Olympic squat racks, calibrated plates, and shock-absorbent platforms.
+                    </div>
+                    <div class="p-3.5 bg-white rounded border border-gray-200">
+                      <strong class="block text-[#EA580C] mb-1">Zone B — Conditioning Turf</strong>
+                      25m sled turf, rowers, kettlebells, and guided recovery space.
+                    </div>
+                    <div class="p-3.5 bg-white rounded border border-gray-200">
+                      <strong class="block text-[#EA580C] mb-1">Zone C — Mobility &amp; Warmup</strong>
+                      Dedicated foam rolling, band activation, and shoulder prep area.
+                    </div>
+                    <div class="p-3.5 bg-white rounded border border-gray-200">
+                      <strong class="block text-[#EA580C] mb-1">Locker &amp; Shower Suites</strong>
+                      Clean changing rooms, filtered water refill stations, and storage lockers.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="gym-plans" class="px-4 py-6 bg-white text-[#111827] border-b border-gray-200 flex flex-col gap-3">
+                  <p class="text-[12px] font-extrabold uppercase">Transparent Memberships</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[9.5px]">
+                    <div class="p-3.5 rounded border border-gray-200 flex flex-col gap-1.5">
+                      <span class="font-bold">Open Floor Monthly</span>
+                      <span class="text-[15px] font-extrabold text-[#0F172A]">₹2,800<span class="text-[8.5px] font-normal text-gray-500">/mo</span></span>
+                      <span class="text-[8.5px] text-gray-600">Full floor access + onboarding movement screen</span>
+                    </div>
+                    <div class="p-3.5 rounded border-2 border-[#EA580C] bg-[#FFF7ED] flex flex-col gap-1.5">
+                      <span class="font-bold text-[#C2410C]">All-Access Coaching</span>
+                      <span class="text-[15px] font-extrabold text-[#0F172A]">₹4,500<span class="text-[8.5px] font-normal text-gray-500">/mo</span></span>
+                      <span class="text-[8.5px] text-gray-700">Unlimited group strength + conditioning sessions</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="gym-trial" class="px-4 py-6 bg-[#182132] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div>
+                    <p class="text-[12px] font-bold uppercase">Start With a Guided Intro Session</p>
+                    <p class="text-[9px] text-gray-300">Tour the club and try any morning or evening session.</p>
+                    <p class="demo-action-feedback hidden text-[9px] text-[#FCD34D] mt-1 font-medium">
+                      Demo note: 3-day trial pass enquiry triggered.
+                    </p>
+                  </div>
+                  <button type="button" class="demo-action-btn px-3.5 py-1.5 rounded bg-[#EA580C] hover:bg-[#C2410C] text-white text-[9.5px] font-bold w-fit">
+                    Claim Trial Pass
+                  </button>
+                </section>
+
+                <footer class="px-4 py-3 bg-[#0B1120] text-gray-400 text-[8.5px] flex items-center justify-between">
+                  <span>IRONBASE CLUB (Demo Concept)</span>
+                  <span>Mon–Sun · 05:30 AM – 10:00 PM</span>
+                </footer>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* 3. RESTAURANT & CAFE WEBSITE — VERDANT BISTRO */}
+        {slug === 'restaurant-cafe-website' && (
+          <div class="flex flex-col bg-[#FAF6F0] text-[#1F2D27]">
+            <header class="sticky top-0 z-10 bg-[#FAF6F0]/95 backdrop-blur-sm px-4 py-2.5 border-b border-[#E7DEC8] flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider">VERDANT BISTRO</span>
+              <nav class="hidden sm:flex items-center gap-3 text-[9.5px] text-[#5C665E]" aria-label="Demo Navigation">
+                <button type="button" data-demo-scroll="bistro-menu" class="text-[#92400E] font-semibold">Menu</button>
+                <button type="button" data-demo-scroll="bistro-story" class="hover:text-[#1F2D27]">Kitchen</button>
+                <button type="button" data-demo-scroll="bistro-hours" class="hover:text-[#1F2D27]">Hours</button>
+                <button type="button" data-demo-scroll="bistro-reserve" class="px-2.5 py-1 rounded-full bg-[#1F2D27] text-[#FAF6F0] font-medium">Reserve</button>
+              </nav>
+            </header>
+
+            <section class="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch border-b border-[#E7DEC8]">
+              <div class="sm:col-span-5 bg-[#1F2D27] text-[#FAF6F0] rounded-md p-3 flex flex-col justify-between gap-2">
+                <div class="flex flex-col gap-1">
+                  <span class="text-[8px] uppercase tracking-widest text-[#FCD34D]">Seasonal Kitchen &amp; Coffee</span>
+                  <p class="text-[14.5px] font-bold leading-tight">Fresh Plates &amp; Artisan Roasts Daily.</p>
+                  <p class="text-[9px] text-[#D1D5DB] leading-snug">
+                    Wood-fired sourdough flatbreads, warm bowls, and Chikmagalur pour-overs.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/15 pt-1.5 text-[8px] text-[#FDE68A]">
+                  <span>Tue–Sun · 08:30–22:30</span>
+                  <span>Dine-in &amp; Pickup</span>
+                </div>
+              </div>
+
+              <div id="bistro-menu" class="sm:col-span-7 bg-white border border-[#E7DEC8] rounded-md p-3 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between border-b border-[#F3EDE2] pb-1.5">
+                  <span class="text-[9px] font-bold uppercase tracking-wider">Featured Menu</span>
+                  {interactive ? (
+                    <div class="flex gap-1 text-[8px]">
+                      <button type="button" data-bistro-cat="all" class="bistro-tab px-2 py-0.5 rounded-full bg-[#1F2D27] text-white font-semibold">All</button>
+                      <button type="button" data-bistro-cat="plates" class="bistro-tab px-2 py-0.5 rounded-full bg-[#F3EDE2] text-[#1F2D27]">Plates</button>
+                      <button type="button" data-bistro-cat="coffee" class="bistro-tab px-2 py-0.5 rounded-full bg-[#F3EDE2] text-[#1F2D27]">Coffee</button>
+                    </div>
+                  ) : (
+                    <span class="text-[8px] text-[#92400E] font-semibold">All Day · Cafe</span>
+                  )}
+                </div>
+
+                <div class="flex flex-col gap-1.5 text-[8.5px]">
+                  <div data-bistro-item="plates" class="flex justify-between border-b border-dashed border-[#E7DEC8] pb-1">
+                    <div>
+                      <p class="font-semibold">Roasted Herb Flatbread</p>
+                      <p class="text-[7.5px] text-[#6B7280]">Sourdough crust, garlic confit</p>
+                    </div>
+                    <span class="font-mono font-semibold text-[#92400E]">₹340</span>
+                  </div>
+                  <div data-bistro-item="plates" class="flex justify-between border-b border-dashed border-[#E7DEC8] pb-1">
+                    <div>
+                      <p class="font-semibold">Charred Citrus Grain Bowl</p>
+                      <p class="text-[7.5px] text-[#6B7280]">Warm millets, avocado, seeds</p>
+                    </div>
+                    <span class="font-mono font-semibold text-[#92400E]">₹420</span>
+                  </div>
+                  <div data-bistro-item="coffee" class="flex justify-between">
+                    <div>
+                      <p class="font-semibold">Single-Origin Pour Over</p>
+                      <p class="text-[7.5px] text-[#6B7280]">Chikmagalur light roast</p>
+                    </div>
+                    <span class="font-mono font-semibold text-[#92400E]">₹210</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="px-4 py-2 bg-[#F3EDE2] border-b border-[#E7DEC8] flex items-center justify-between text-[8px] text-[#4B5563]">
+              <span>12th Main, Indiranagar · Courtyard Seating</span>
+              <span class="font-semibold text-[#1F2D27]">Freshly Baked Every Morning →</span>
+            </section>
+
+            {interactive && (
+              <>
+                <section class="px-4 py-4 bg-white border-b border-[#E7DEC8] flex flex-col gap-2">
+                  <span class="text-[8px] uppercase tracking-widest text-[#92400E] font-semibold">Seasonal Specials</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[9px]">
+                    <div data-bistro-item="plates" class="p-2.5 rounded bg-[#FAF6F0] border border-[#E7DEC8] flex justify-between">
+                      <div>
+                        <p class="font-semibold">Heirloom Tomato Tartine</p>
+                        <p class="text-[8px] text-[#6B7280]">Whipped ricotta, basil oil</p>
+                      </div>
+                      <span class="font-mono font-semibold text-[#92400E]">₹360</span>
+                    </div>
+                    <div data-bistro-item="coffee" class="p-2.5 rounded bg-[#FAF6F0] border border-[#E7DEC8] flex justify-between">
+                      <div>
+                        <p class="font-semibold">Cascara Tonic Cold Brew</p>
+                        <p class="text-[8px] text-[#6B7280]">18-hour steep, orange peel</p>
+                      </div>
+                      <span class="font-mono font-semibold text-[#92400E]">₹240</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="bistro-story" class="px-4 py-4 bg-[#FAF6F0] border-b border-[#E7DEC8] grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div class="flex flex-col gap-1.5">
+                    <span class="text-[8px] uppercase tracking-widest text-[#92400E] font-semibold">Our Kitchen</span>
+                    <p class="text-[12px] font-bold">Small-Batch Ingredients, Slow-Fermented Dough.</p>
+                    <p class="text-[9px] text-[#5C665E] leading-relaxed">
+                      Every flatbread is cold-fermented for 36 hours and paired with locally sourced seasonal greens and estate coffees.
+                    </p>
+                  </div>
+                  <div class="bg-white border border-[#E7DEC8] rounded-md p-3 flex items-center justify-around">
+                    <svg viewBox="0 0 180 78" class="w-full h-16" aria-hidden="true">
+                      <ellipse cx="62" cy="46" rx="42" ry="22" fill="#E7DEC8" stroke="#92400E" stroke-width="1.5" />
+                      <ellipse cx="62" cy="44" rx="33" ry="15" fill="#FDE68A" />
+                      <circle cx="52" cy="42" r="4" fill="#15803D" />
+                      <circle cx="68" cy="46" r="4" fill="#15803D" />
+                      <circle cx="60" cy="39" r="3.5" fill="#B45309" />
+                      <circle cx="136" cy="46" r="18" fill="#1F2D27" />
+                      <circle cx="136" cy="46" r="12" fill="#78350F" />
+                      <path d="M154 44 C164 44 164 52 153 52" fill="none" stroke="#1F2D27" stroke-width="2.5" />
+                    </svg>
+                  </div>
+                </section>
+
+                <section id="bistro-hours" class="px-4 py-4 bg-white border-b border-[#E7DEC8] grid grid-cols-1 sm:grid-cols-2 gap-3 text-[9px]">
+                  <div class="bg-[#FAF6F0] p-3.5 rounded border border-[#E7DEC8]">
+                    <p class="font-bold text-[#1F2D27] mb-1">Opening Hours &amp; Seating</p>
+                    <p>Tue – Fri: 08:30 AM – 10:00 PM</p>
+                    <p>Sat – Sun: 08:00 AM – 11:00 PM</p>
+                    <p class="text-[#5C665E] mt-1">Courtyard shaded tables + indoor espresso bar</p>
+                  </div>
+                  <div id="bistro-reserve" class="bg-[#1F2D27] text-[#FAF6F0] p-3.5 rounded flex flex-col justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-[10.5px]">Book a Courtyard Table</p>
+                      <p class="text-[8.5px] text-white/75">Walk-ins welcome; reserve ahead for groups of 4+.</p>
+                      <p class="demo-action-feedback hidden text-[8.5px] text-[#FCD34D] mt-1 font-medium">
+                        Demo note: Table enquiry request preview confirmed.
+                      </p>
+                    </div>
+                    <button type="button" class="demo-action-btn px-3 py-1.5 rounded-full bg-[#FCD34D] text-[#1F2D27] text-[9px] font-bold w-fit">
+                      Reserve Table
+                    </button>
+                  </div>
+                </section>
+
+                <footer class="px-4 py-3 bg-[#16201C] text-white/65 text-[8.5px] flex items-center justify-between">
+                  <span>VERDANT BISTRO (Demo Concept)</span>
+                  <span>Dine-in · Takeaway · Private Dining</span>
+                </footer>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* 4. INTERIOR DESIGN STUDIO WEBSITE — ATELIER KORA */}
+        {slug === 'interior-design-studio-website' && (
+          <div class="flex flex-col bg-[#F7F5F0] text-[#1C1917]">
+            <header class="sticky top-0 z-10 bg-[#FAF8F5]/95 backdrop-blur-sm px-4 py-2.5 border-b border-[#E5E0D8] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-[#1C1917] rotate-45 inline-block" />
+                <span class="text-[11px] font-semibold tracking-[0.16em] uppercase">Atelier Kora</span>
+              </div>
+              <nav class="hidden sm:flex items-center gap-3 text-[9.5px] text-[#78716C]" aria-label="Demo Navigation">
+                <button type="button" data-demo-scroll="kora-spaces" class="text-[#1C1917] underline underline-offset-4">Spaces</button>
+                <button type="button" data-demo-scroll="kora-materials" class="hover:text-[#1C1917]">Materials</button>
+                <button type="button" data-demo-scroll="kora-process" class="hover:text-[#1C1917]">Process</button>
+                <button type="button" data-demo-scroll="kora-enquire" class="px-2.5 py-1 rounded bg-[#1C1917] text-white">Enquire</button>
+              </nav>
+            </header>
+
+            {/* Editorial Architecture Hero */}
+            <section class="px-4 py-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch border-b border-[#E5E0D8]">
+              <div class="sm:col-span-6 flex flex-col justify-between gap-2 py-0.5">
+                <div class="flex flex-col gap-1.5">
+                  <span class="font-mono text-[8px] text-[#78716C] tracking-widest">INTERIOR ARCHITECTURE · EST. STUDIO</span>
+                  <p class="text-[16px] sm:text-[18px] font-semibold leading-tight text-[#1C1917]">
+                    Calm Spaces Built Around Natural Light.
+                  </p>
+                  <p class="text-[9.5px] text-[#57534E] leading-relaxed">
+                    Thoughtful residential interiors, quiet studios, and boutique spaces shaped by honed stone, oak joinery, and daylight.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" data-demo-scroll="kora-enquire" class="px-3 py-1.5 rounded bg-[#1C1917] text-white text-[9px] font-medium">
+                    Book Consultation
+                  </button>
+                  <button type="button" data-demo-scroll="kora-spaces" class="px-3 py-1.5 rounded border border-[#D6D3D1] bg-white text-[9px] font-medium">
+                    View Portfolio
+                  </button>
+                </div>
+              </div>
+
+              {/* Refined Architectural Sunlight & Spatial Gallery Panel */}
+              <div class="sm:col-span-6 grid grid-cols-2 gap-2">
+                <div class="relative rounded overflow-hidden border border-[#DED8CE] p-2.5 flex flex-col justify-between min-h-[130px] bg-gradient-to-br from-[#EFECE6] via-[#E4DDD2] to-[#C9BEA9]">
+                  {/* Architectural louver shadow beam styling */}
+                  <div
+                    class="absolute inset-0 opacity-25 pointer-events-none"
+                    style="background-image: repeating-linear-gradient(125deg, transparent, transparent 10px, rgba(28,25,23,0.12) 10px, rgba(28,25,23,0.12) 12px);"
+                  />
+                  <div class="relative z-10 flex items-center justify-between text-[7.5px] font-mono text-[#57534E]">
+                    <span>01 / RESIDENCE</span>
+                    <span>280 M²</span>
+                  </div>
+                  <div class="relative z-10 mt-auto pt-4">
+                    <div class="w-8 h-[1px] bg-[#1C1917]/50 mb-1" />
+                    <p class="text-[10.5px] font-semibold text-[#1C1917]">Courtyard Home</p>
+                    <p class="text-[8px] text-[#57534E]">Travertine &amp; Teak · Alibaug</p>
+                  </div>
+                </div>
+
+                <div class="relative rounded overflow-hidden border border-[#DED8CE] p-2.5 flex flex-col justify-between min-h-[130px] bg-gradient-to-br from-[#2B2825] via-[#3A3530] to-[#1C1917] text-[#F5F5F4]">
+                  <div
+                    class="absolute inset-0 opacity-20 pointer-events-none"
+                    style="background-image: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, transparent 65%);"
+                  />
+                  <div class="relative z-10 flex items-center justify-between text-[7.5px] font-mono text-[#D6D3D1]">
+                    <span>02 / WORKSPACE</span>
+                    <span>140 M²</span>
+                  </div>
+                  <div class="relative z-10 mt-auto pt-4">
+                    <div class="w-8 h-[1px] bg-white/50 mb-1" />
+                    <p class="text-[10.5px] font-semibold">Studio Pavilion</p>
+                    <p class="text-[8px] text-[#D6D3D1]">Lime Plaster · Bengaluru</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Trust / Craft Strip */}
+            <section class="px-4 py-2 bg-white border-b border-[#E5E0D8] flex items-center justify-between text-[8px] text-[#78716C]">
+              <span>Spatial Planning · Materiality · Turnkey Execution</span>
+              <span class="font-mono text-[#1C1917]">SELECTED ARCHIVE</span>
+            </section>
+
+            {interactive && (
+              <>
+                {/* Interactive Portfolio Filter */}
+                <section id="kora-spaces" class="px-4 py-4 bg-white border-b border-[#E5E0D8] flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-[11.5px] font-semibold text-[#1C1917]">Selected Architectural Spaces</p>
+                    <div class="flex flex-wrap gap-1 text-[8px]">
+                      <button type="button" data-kora-cat="all" class="kora-tab px-2 py-0.5 rounded bg-[#1C1917] text-white font-medium">All</button>
+                      <button type="button" data-kora-cat="residential" class="kora-tab px-2 py-0.5 rounded bg-[#F5F5F4] text-[#57534E]">Residential</button>
+                      <button type="button" data-kora-cat="workspace" class="kora-tab px-2 py-0.5 rounded bg-[#F5F5F4] text-[#57534E]">Workspace</button>
+                      <button type="button" data-kora-cat="hospitality" class="kora-tab px-2 py-0.5 rounded bg-[#F5F5F4] text-[#57534E]">Hospitality</button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[9px]">
+                    <div data-kora-item="residential" class="p-3 rounded border border-[#E5E0D8] bg-[#FAF8F5] flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between font-mono text-[7.5px] text-[#78716C]">
+                        <span>01 · RESIDENTIAL</span>
+                        <span>280 M² · ALIBAUG</span>
+                      </div>
+                      <p class="text-[10.5px] font-semibold text-[#1C1917]">Courtyard Lime Residence</p>
+                      <p class="text-[#57534E] leading-snug">Open internal courtyard with monsoon overhangs, honed Kota flooring, and custom rattan lighting.</p>
+                    </div>
+
+                    <div data-kora-item="workspace" class="p-3 rounded border border-[#E5E0D8] bg-[#FAF8F5] flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between font-mono text-[7.5px] text-[#78716C]">
+                        <span>02 · WORKSPACE</span>
+                        <span>140 M² · BENGALURU</span>
+                      </div>
+                      <p class="text-[10.5px] font-semibold text-[#1C1917]">Quiet Timber Studio</p>
+                      <p class="text-[#57534E] leading-snug">Acoustic oak ceiling slats, diffused north skylight, and communal ash-wood drafting table.</p>
+                    </div>
+
+                    <div data-kora-item="hospitality" class="p-3 rounded border border-[#E5E0D8] bg-[#FAF8F5] flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between font-mono text-[7.5px] text-[#78716C]">
+                        <span>03 · HOSPITALITY</span>
+                        <span>110 M² · JAIPUR</span>
+                      </div>
+                      <p class="text-[10.5px] font-semibold text-[#1C1917]">Linen &amp; Clay Tea Room</p>
+                      <p class="text-[#57534E] leading-snug">Minimal 24-seat tasting bar sculpted from raw terracotta, lime plaster walls, and linen partitions.</p>
+                    </div>
+
+                    <div data-kora-item="residential" class="p-3 rounded border border-[#E5E0D8] bg-[#FAF8F5] flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between font-mono text-[7.5px] text-[#78716C]">
+                        <span>04 · RESIDENTIAL</span>
+                        <span>210 M² · MUMBAI</span>
+                      </div>
+                      <p class="text-[10.5px] font-semibold text-[#1C1917]">Sea-Facing Stone Loft</p>
+                      <p class="text-[#57534E] leading-snug">Concealed wall storage, travertine island counter, and unobstructed coastal window framing.</p>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Materials & Swatches */}
+                <section id="kora-materials" class="px-4 py-4 bg-[#F7F5F0] border-b border-[#E5E0D8] flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between">
+                    <p class="text-[11.5px] font-semibold">Material Palette &amp; Principles</p>
+                    <span class="font-mono text-[8px] text-[#78716C]">HONEST FINISHES</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[9px] text-[#57534E]">
+                    <div class="p-3 rounded bg-white border border-[#E5E0D8] flex flex-col gap-1.5">
+                      <div class="h-3 w-full rounded-sm bg-[#E5DEC9]" />
+                      <strong class="text-[#1C1917]">Natural Lime &amp; Stone</strong>
+                      Breathable limewash plaster paired with honed Kota and travertine slabs.
+                    </div>
+                    <div class="p-3 rounded bg-white border border-[#E5E0D8] flex flex-col gap-1.5">
+                      <div class="h-3 w-full rounded-sm bg-[#B59A7B]" />
+                      <strong class="text-[#1C1917]">Kiln-Dried Timber</strong>
+                      Quarter-sawn white oak and reclaimed Burma teak joinery with matte oils.
+                    </div>
+                    <div class="p-3 rounded bg-white border border-[#E5E0D8] flex flex-col gap-1.5">
+                      <div class="h-3 w-full rounded-sm bg-[#3E3A35]" />
+                      <strong class="text-[#1C1917]">Daylight &amp; Acoustics</strong>
+                      Clean window sightlines balanced with woven wool and acoustic timber baffles.
+                    </div>
+                  </div>
+                </section>
+
+                {/* Process & Consultation */}
+                <section id="kora-process" class="px-4 py-4 bg-white border-b border-[#E5E0D8] flex flex-col gap-2">
+                  <p class="text-[11.5px] font-semibold">Four-Stage Studio Workflow</p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[8.5px] text-[#57534E]">
+                    <div class="p-2.5 rounded border border-[#E5E0D8]">
+                      <span class="font-mono text-[7.5px] text-[#78716C] block">01</span>
+                      <strong class="text-[#1C1917]">Brief &amp; Site Audit</strong>
+                    </div>
+                    <div class="p-2.5 rounded border border-[#E5E0D8]">
+                      <span class="font-mono text-[7.5px] text-[#78716C] block">02</span>
+                      <strong class="text-[#1C1917]">Material Board</strong>
+                    </div>
+                    <div class="p-2.5 rounded border border-[#E5E0D8]">
+                      <span class="font-mono text-[7.5px] text-[#78716C] block">03</span>
+                      <strong class="text-[#1C1917]">Working Drawings</strong>
+                    </div>
+                    <div class="p-2.5 rounded border border-[#E5E0D8]">
+                      <span class="font-mono text-[7.5px] text-[#78716C] block">04</span>
+                      <strong class="text-[#1C1917]">Site Handover</strong>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="kora-enquire" class="px-4 py-5 bg-[#1C1917] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[12px] font-semibold">Start a Spatial Consultation</p>
+                    <p class="text-[9px] text-white/75">Share your floor plan and preferred timeline for an initial review.</p>
+                    <p class="demo-action-feedback hidden text-[9px] text-[#E5DEC9] mt-1 font-medium">
+                      Demo note: Studio consultation enquiry preview opened.
+                    </p>
+                  </div>
+                  <button type="button" class="demo-action-btn px-3.5 py-1.5 rounded bg-white text-[#1C1917] hover:bg-[#EFECE6] text-[9.5px] font-semibold w-fit">
+                    Schedule Studio Call
+                  </button>
+                </section>
+
+                <footer class="px-4 py-3 bg-[#FAF8F5] border-t border-[#E5E0D8] text-[#78716C] text-[8.5px] flex items-center justify-between">
+                  <span>ATELIER KORA (Demo Concept)</span>
+                  <span>Residential · Workspace · Hospitality</span>
+                </footer>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* 5. EDUCATIONAL ACADEMY WEBSITE — MERIDIAN ACADEMY */}
+        {slug === 'educational-academy-website' && (
+          <div class="flex flex-col bg-white text-[#1E293B]">
+            <div class="px-4 py-1 bg-[#1E3A8A] text-white text-[8px] flex items-center justify-between">
+              <span>Admissions Open — Next Cohort</span>
+              <span class="font-mono">Prospectus &amp; Counselling</span>
+            </div>
+
+            <header class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm px-4 py-2.5 border-b border-[#E2E8F0] flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-[#0F766E]" />
+                <span class="text-[11px] font-bold text-[#1E3A8A]">Meridian Academy</span>
+              </div>
+              <nav class="hidden sm:flex items-center gap-3 text-[9.5px] text-[#475569]" aria-label="Demo Navigation">
+                <button type="button" data-demo-scroll="acad-programs" class="text-[#1E3A8A] font-semibold">Programs</button>
+                <button type="button" data-demo-scroll="acad-learning" class="hover:text-[#1E3A8A]">Format</button>
+                <button type="button" data-demo-scroll="acad-faq" class="hover:text-[#1E3A8A]">FAQs</button>
+                <button type="button" data-demo-scroll="acad-admissions" class="px-2.5 py-1 rounded bg-[#0F766E] text-white font-semibold">Apply Info</button>
+              </nav>
+            </header>
+
+            <section class="px-4 py-3.5 bg-[#EFF6FF] border-b border-[#DBEAFE] grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-7 flex flex-col gap-1.5">
+                <span class="text-[8px] font-mono uppercase text-[#0F766E] font-semibold">STRUCTURED SKILL TRACKS</span>
+                <p class="text-[14.5px] sm:text-[16px] font-bold leading-tight text-[#1E3A8A]">
+                  Structured Learning Tracks for Career &amp; Academic Growth.
+                </p>
+                <p class="text-[9px] text-[#475569] leading-snug">
+                  Clear syllabus outlines, faculty mentoring, and batch schedules for students and parents.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#BFDBFE] text-[7.5px] font-semibold text-[#1E3A8A]">Foundation</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#BFDBFE] text-[7.5px] font-semibold text-[#1E3A8A]">Diploma</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#0F766E] text-white text-[7.5px] font-semibold">Certification</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 bg-white rounded-md border border-[#BFDBFE] p-2.5 flex flex-col gap-1.5 shadow-sm">
+                <span class="text-[7.5px] font-mono text-[#0F766E]">UPCOMING COHORTS</span>
+                <div class="flex flex-col gap-1 text-[8.5px]">
+                  <div class="flex justify-between p-1.5 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <span class="font-semibold text-[#1E3A8A]">Morning Batch</span>
+                    <span class="font-mono text-[#0F766E]">09:30 AM</span>
+                  </div>
+                  <div class="flex justify-between p-1.5 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <span class="font-semibold text-[#1E3A8A]">Weekend Studio</span>
+                    <span class="font-mono text-[#0F766E]">Sat–Sun</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="acad-programs" class="px-4 py-3.5 bg-white border-b border-[#E2E8F0] flex flex-col gap-2.5">
+              {interactive && (
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-[#1E3A8A]">Program Directory</span>
+                  <div class="flex flex-wrap gap-1 text-[8px]">
+                    <button type="button" data-acad-track="all" class="acad-tab px-2 py-0.5 rounded-full bg-[#1E3A8A] text-white font-semibold">All Tracks</button>
+                    <button type="button" data-acad-track="foundation" class="acad-tab px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569]">Foundation</button>
+                    <button type="button" data-acad-track="diploma" class="acad-tab px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569]">Diploma</button>
+                    <button type="button" data-acad-track="certification" class="acad-tab px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569]">Certification</button>
+                  </div>
+                </div>
+              )}
+
+              <div class="grid grid-cols-3 gap-2">
+                <div data-acad-item="certification" class="p-2 rounded border border-[#E2E8F0] bg-[#F8FAFC]">
+                  <span class="text-[7px] font-mono text-[#0F766E]">12 WKS</span>
+                  <p class="text-[9px] font-bold text-[#1E3A8A]">Data &amp; IT</p>
+                  <p class="text-[7.5px] text-[#64748B]">Hands-on labs</p>
+                </div>
+                <div data-acad-item="diploma" class="p-2 rounded border border-[#E2E8F0] bg-[#F8FAFC]">
+                  <span class="text-[7px] font-mono text-[#0F766E]">16 WKS</span>
+                  <p class="text-[9px] font-bold text-[#1E3A8A]">Applied Design</p>
+                  <p class="text-[7.5px] text-[#64748B]">Studio portfolio</p>
+                </div>
+                <div data-acad-item="foundation" class="p-2 rounded border border-[#E2E8F0] bg-[#F8FAFC]">
+                  <span class="text-[7px] font-mono text-[#0F766E]">8 WKS</span>
+                  <p class="text-[9px] font-bold text-[#1E3A8A]">Business</p>
+                  <p class="text-[7.5px] text-[#64748B]">Case workshops</p>
+                </div>
+              </div>
+            </section>
+
+            {interactive && (
+              <>
+                <section id="acad-learning" class="px-4 py-4 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-col gap-2">
+                  <p class="text-[11.5px] font-bold text-[#1E3A8A]">How Batches Run</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[9px] text-[#475569]">
+                    <div class="p-2.5 bg-white rounded border border-[#E2E8F0]">
+                      <strong class="block text-[#1E3A8A] mb-0.5">Small Cohort Ratio</strong>
+                      Capped at 24 learners per faculty mentor for individual feedback.
+                    </div>
+                    <div class="p-2.5 bg-white rounded border border-[#E2E8F0]">
+                      <strong class="block text-[#1E3A8A] mb-0.5">Hybrid Campus + Live</strong>
+                      Attend on-campus labs or join interactive weekend review sessions.
+                    </div>
+                    <div class="p-2.5 bg-white rounded border border-[#E2E8F0]">
+                      <strong class="block text-[#1E3A8A] mb-0.5">Practical Capstones</strong>
+                      Every module concludes with an evaluated real-world brief.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="acad-faq" class="px-4 py-4 bg-white border-b border-[#E2E8F0] flex flex-col gap-2">
+                  <p class="text-[11.5px] font-bold text-[#1E3A8A]">Admissions &amp; Student Support</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[9px] text-[#475569]">
+                    <div class="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
+                      <strong class="block text-[#1E3A8A] mb-0.5">Downloadable Syllabus Guides</strong>
+                      Transparent week-by-week topics for students and parents before enrolling.
+                    </div>
+                    <div class="p-3 bg-[#F8FAFC] rounded border border-[#E2E8F0]">
+                      <strong class="block text-[#1E3A8A] mb-0.5">1-on-1 Academic Counselling</strong>
+                      Guidance calls to match learner goals with the right skill track.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="acad-admissions" class="px-4 py-5 bg-[#1E3A8A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div>
+                    <p class="text-[11.5px] font-bold">Request a Program Prospectus</p>
+                    <p class="text-[9px] text-white/80">Receive batch dates, curriculum breakdown, and fee details.</p>
+                    <p class="demo-action-feedback hidden text-[9px] text-[#99F6E4] mt-1 font-medium">
+                      Demo note: Prospectus request preview triggered.
+                    </p>
+                  </div>
+                  <button type="button" class="demo-action-btn px-3.5 py-1.5 rounded bg-[#0F766E] hover:bg-[#0D9488] text-white text-[9.5px] font-semibold w-fit">
+                    Download Prospectus
+                  </button>
+                </section>
+
+                <footer class="px-4 py-3 bg-[#0F172A] text-white/60 text-[8.5px] flex items-center justify-between">
+                  <span>MERIDIAN ACADEMY (Demo Concept)</span>
+                  <span>Counselling · Campus · Online</span>
+                </footer>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  ) : (
+    /* Portrait Scrollable Interactive Mobile Frame Preview */
+    <div
+      class="demo-phone-frame w-full max-w-[300px] mx-auto rounded-[28px] border-[5px] border-brand dark:border-outline bg-surface overflow-hidden shadow-lg flex flex-col"
+      data-demo-slug={slug}
+      data-demo-variant="mobile"
+    >
+      <div class="h-6 bg-brand dark:bg-surface-container flex items-center justify-between px-4 shrink-0">
+        <span class="font-mono text-[8.5px] text-white/75">9:41</span>
+        <span class="w-12 h-1.5 rounded-full bg-white/25" />
+        <span class="font-mono text-[8px] text-white/75">DEMO</span>
+      </div>
+
+      <div class="demo-mobile-scroll h-[460px] overflow-y-auto overscroll-contain relative text-left">
+        {/* 1. MOBILE: CORPORATE */}
+        {slug === 'corporate-business-website' && (
+          <div class="flex flex-col bg-white text-[#101C32]">
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm px-3.5 py-2.5 border-b border-[#E5E9F0] flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-sm bg-[#101C32] flex items-center justify-center text-[7px] font-bold text-white">V</span>
+                <span class="text-[11px] font-bold">Vanguard Advisory</span>
+              </div>
+              <button type="button" class="demo-mobile-menu-btn px-2.5 py-1 rounded-full border border-[#CBD5E1] text-[9px] font-semibold text-[#101C32]">Menu</button>
+            </div>
+            <div class="demo-mobile-menu hidden px-3.5 py-2.5 bg-[#F4F6F9] border-b border-[#E5E9F0] flex-col gap-1.5 text-[10px] font-semibold">
+              <button type="button" data-demo-mobile-scroll="m-corp-cap" class="text-left hover:text-[#2864D8]">Services</button>
+              <button type="button" data-demo-mobile-scroll="m-corp-cta" class="text-left text-[#2864D8]">Schedule Consultation</button>
+            </div>
+
+            <div class="p-3.5 bg-[#F8FAFC] border-b border-[#E5E9F0] flex flex-col gap-2.5">
+              <span class="text-[8px] font-mono uppercase text-[#2864D8] font-semibold">Corporate &amp; Financial Advisory</span>
+              <p class="text-[15px] font-bold leading-tight">Practical Strategy for Growing Enterprises.</p>
+              <p class="text-[9.5px] text-[#475569] leading-relaxed">
+                Structured operational planning, financial governance, and expansion guidance.
+              </p>
+              <button type="button" data-demo-mobile-scroll="m-corp-cta" class="w-full text-center py-2 rounded bg-[#2864D8] text-white text-[10px] font-semibold">
+                Schedule Consultation
+              </button>
+            </div>
+
+            <div id="m-corp-cap" class="p-3.5 flex flex-col gap-2.5 border-b border-[#E5E9F0]">
+              <span class="text-[8.5px] font-mono text-[#2864D8] font-semibold">CORE CAPABILITIES</span>
+              <div class="bg-[#F4F6F9] border border-[#E5E9F0] rounded p-2.5">
+                <p class="text-[10px] font-bold">01 · Tax &amp; Compliance</p>
+                <p class="text-[8.5px] text-[#667085] mt-0.5">Quarterly reporting and audit readiness.</p>
+              </div>
+              <div class="bg-[#F4F6F9] border border-[#E5E9F0] rounded p-2.5">
+                <p class="text-[10px] font-bold">02 · Strategic Advisory</p>
+                <p class="text-[8.5px] text-[#667085] mt-0.5">Cash-flow clarity and board guidance.</p>
+              </div>
+              <div class="bg-[#F4F6F9] border border-[#E5E9F0] rounded p-2.5">
+                <p class="text-[10px] font-bold">03 · Market Expansion</p>
+                <p class="text-[8.5px] text-[#667085] mt-0.5">Structured milestones for regional scaling.</p>
+              </div>
+            </div>
+
+            <div id="m-corp-cta" class="p-3.5 bg-[#101C32] text-white flex flex-col gap-2">
+              <p class="text-[11.5px] font-bold">Discuss Your Enterprise Goals</p>
+              <p class="text-[9px] text-white/75">Book a 30-minute exploratory call with an advisor.</p>
+              <button type="button" class="demo-action-btn w-full text-center py-1.5 rounded bg-[#2864D8] hover:bg-[#1157CB] text-[9.5px] font-semibold">
+                Book Discovery Call
+              </button>
+              <p class="demo-action-feedback hidden text-[8.5px] text-[#93C5FD] text-center">
+                Demo note: Consultation request preview triggered.
+              </p>
+            </div>
+            <div class="px-3.5 py-2 bg-[#0B1424] text-white/60 text-[8px] text-center">
+              © Vanguard Advisory LLP (Mobile Demo)
+            </div>
+          </div>
+        )}
+
+        {/* 2. MOBILE: GYM & FITNESS */}
+        {slug === 'gym-fitness-website' && (
+          <div class="flex flex-col bg-[#0F172A] text-white">
+            <div class="sticky top-0 z-10 bg-[#0F172A]/95 backdrop-blur-sm px-3.5 py-2.5 border-b border-white/15 flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide">Ironbase Club</span>
+              <button type="button" class="demo-mobile-menu-btn px-2.5 py-1 rounded-full border border-white/25 text-[9px] font-semibold">Menu</button>
+            </div>
+            <div class="demo-mobile-menu hidden px-3.5 py-2.5 bg-[#182132] border-b border-white/10 flex-col gap-1.5 text-[10px] font-semibold">
+              <button type="button" data-demo-mobile-scroll="m-gym-classes" class="text-left">Today&apos;s Timetable</button>
+              <button type="button" data-demo-mobile-scroll="m-gym-plans" class="text-left">Membership Plans</button>
+              <button type="button" data-demo-mobile-scroll="m-gym-plans" class="text-left text-[#FB923C]">Claim Trial Pass</button>
+            </div>
+
+            <div class="p-3.5 bg-gradient-to-b from-[#182132] to-[#0F172A] flex flex-col gap-2.5 border-b border-white/10">
+              <span class="text-[8px] font-bold uppercase tracking-widest text-[#FB923C]">Strength &amp; Conditioning</span>
+              <p class="text-[15px] font-extrabold uppercase leading-tight">
+                Train With Structure. Build Lasting Strength.
+              </p>
+              <p class="text-[9.5px] text-gray-300 leading-snug">
+                Small-group strength blocks, Olympic lifting bays, and coach-led mobility.
+              </p>
+              <button type="button" data-demo-mobile-scroll="m-gym-plans" class="w-full text-center py-2 rounded bg-[#EA580C] text-white text-[10px] font-bold">
+                Book 3-Day Trial Pass
+              </button>
+            </div>
+
+            <div id="m-gym-classes" class="p-3.5 flex flex-col gap-2 border-b border-white/10">
+              <span class="text-[8px] font-mono text-[#FB923C]">TODAY&apos;S SESSIONS</span>
+              <div class="bg-white/10 rounded p-2.5 text-[9.5px] flex justify-between">
+                <span>06:30 Morning HIIT</span>
+                <span class="text-[#FB923C] font-semibold">45m</span>
+              </div>
+              <div class="bg-white/10 rounded p-2.5 text-[9.5px] flex justify-between">
+                <span>08:00 Barbell Club</span>
+                <span class="text-[#FB923C] font-semibold">60m</span>
+              </div>
+              <div class="bg-white/10 rounded p-2.5 text-[9.5px] flex justify-between">
+                <span>18:30 Mobility Flow</span>
+                <span class="text-[#FB923C] font-semibold">45m</span>
+              </div>
+            </div>
+
+            <div id="m-gym-plans" class="p-3.5 bg-white text-[#111827] flex flex-col gap-2">
+              <span class="text-[9px] font-extrabold uppercase text-[#C2410C]">MEMBERSHIPS</span>
+              <div class="p-2.5 rounded border border-gray-200 flex justify-between items-center text-[9.5px]">
+                <span class="font-bold">Open Floor</span>
+                <span class="font-extrabold">₹2,800/mo</span>
+              </div>
+              <div class="p-2.5 rounded border-2 border-[#EA580C] bg-[#FFF7ED] flex justify-between items-center text-[9.5px]">
+                <span class="font-bold text-[#C2410C]">All-Access Coaching</span>
+                <span class="font-extrabold">₹4,500/mo</span>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 bg-[#0B1120] text-gray-400 text-[8px] text-center">
+              Open Daily 05:30 AM – 10:00 PM (Mobile Demo)
+            </div>
+          </div>
+        )}
+
+        {/* 3. MOBILE: RESTAURANT & CAFE */}
+        {slug === 'restaurant-cafe-website' && (
+          <div class="flex flex-col bg-[#FAF6F0] text-[#1F2D27]">
+            <div class="sticky top-0 z-10 bg-[#FAF6F0]/95 backdrop-blur-sm px-3.5 py-2.5 border-b border-[#E7DEC8] flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider">VERDANT BISTRO</span>
+              <button type="button" class="demo-mobile-menu-btn px-2.5 py-1 rounded-full border border-[#D4C8B0] text-[9px] font-semibold">Menu</button>
+            </div>
+            <div class="demo-mobile-menu hidden px-3.5 py-2.5 bg-[#F3EDE2] border-b border-[#E7DEC8] flex-col gap-1.5 text-[10px] font-medium">
+              <button type="button" data-demo-mobile-scroll="m-bistro-menu" class="text-left">Featured Menu</button>
+              <button type="button" data-demo-mobile-scroll="m-bistro-hours" class="text-left">Location &amp; Hours</button>
+              <button type="button" data-demo-mobile-scroll="m-bistro-hours" class="text-left font-bold text-[#92400E]">Reserve a Table</button>
+            </div>
+
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <div class="bg-[#1F2D27] text-[#FAF6F0] rounded-md p-3.5 flex flex-col gap-1.5">
+                <span class="text-[8px] text-[#FCD34D] tracking-widest uppercase">Seasonal Kitchen</span>
+                <p class="text-[14.5px] font-bold leading-tight">Fresh Plates &amp; Artisan Roasts Daily.</p>
+                <p class="text-[9px] text-white/75">Tue–Sun · 08:30 AM – 10:30 PM</p>
+              </div>
+
+              <span id="m-bistro-menu" class="text-[8.5px] font-bold uppercase tracking-wider text-[#92400E] pt-1">Featured Dishes</span>
+              <div class="bg-white border border-[#E7DEC8] rounded p-2.5 flex justify-between text-[9.5px]">
+                <div>
+                  <span class="font-semibold block">Roasted Herb Flatbread</span>
+                  <span class="text-[8px] text-[#6B7280]">Sourdough &amp; garlic confit</span>
+                </div>
+                <span class="font-mono font-semibold text-[#92400E]">₹340</span>
+              </div>
+              <div class="bg-white border border-[#E7DEC8] rounded p-2.5 flex justify-between text-[9.5px]">
+                <div>
+                  <span class="font-semibold block">Charred Citrus Bowl</span>
+                  <span class="text-[8px] text-[#6B7280]">Warm grains &amp; avocado</span>
+                </div>
+                <span class="font-mono font-semibold text-[#92400E]">₹420</span>
+              </div>
+              <div class="bg-white border border-[#E7DEC8] rounded p-2.5 flex justify-between text-[9.5px]">
+                <div>
+                  <span class="font-semibold block">Estate Pour Over</span>
+                  <span class="text-[8px] text-[#6B7280]">Chikmagalur light roast</span>
+                </div>
+                <span class="font-mono font-semibold text-[#92400E]">₹210</span>
+              </div>
+
+              <div id="m-bistro-hours" class="bg-[#F3EDE2] border border-[#E7DEC8] rounded p-3 flex flex-col gap-1.5 mt-1">
+                <p class="text-[10px] font-bold">12th Main, Indiranagar</p>
+                <p class="text-[8.5px] text-[#5C665E]">Courtyard dine-in &amp; quick pickup counter.</p>
+                <button type="button" class="demo-action-btn w-full text-center py-2 rounded-full bg-[#1F2D27] text-[#FAF6F0] text-[9.5px] font-semibold mt-1">
+                  Reserve a Table
+                </button>
+                <p class="demo-action-feedback hidden text-[8.5px] text-[#92400E] text-center font-medium">
+                  Demo note: Table enquiry request preview confirmed.
+                </p>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 bg-[#1F2D27] text-white/65 text-[8px] text-center">
+              VERDANT BISTRO (Mobile Demo)
+            </div>
+          </div>
+        )}
+
+        {/* 4. MOBILE: INTERIOR DESIGN STUDIO */}
+        {slug === 'interior-design-studio-website' && (
+          <div class="flex flex-col bg-[#F7F5F0] text-[#1C1917]">
+            <div class="sticky top-0 z-10 bg-[#FAF8F5]/95 backdrop-blur-sm px-3.5 py-2.5 border-b border-[#E5E0D8] flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 border border-[#1C1917] rotate-45 inline-block" />
+                <span class="text-[10.5px] font-semibold tracking-[0.14em] uppercase">Atelier Kora</span>
+              </div>
+              <button type="button" class="demo-mobile-menu-btn px-2.5 py-1 rounded-full border border-[#D6D3D1] text-[9px] font-medium">Menu</button>
+            </div>
+            <div class="demo-mobile-menu hidden px-3.5 py-2.5 bg-white border-b border-[#E5E0D8] flex-col gap-1.5 text-[10px]">
+              <button type="button" data-demo-mobile-scroll="m-kora-spaces" class="text-left font-medium">Selected Spaces</button>
+              <button type="button" data-demo-mobile-scroll="m-kora-materials" class="text-left">Material Palette</button>
+              <button type="button" data-demo-mobile-scroll="m-kora-enquire" class="text-left font-semibold">Book Consultation</button>
+            </div>
+
+            <div class="p-3.5 flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-[8px] text-[#78716C]">INTERIOR ARCHITECTURE</span>
+                <p class="text-[15px] font-semibold leading-tight">
+                  Calm Spaces Built Around Natural Light.
+                </p>
+                <p class="text-[9.5px] text-[#57534E] leading-relaxed">
+                  Residential architecture, calm studios, and warm natural stone materiality.
+                </p>
+              </div>
+
+              <div id="m-kora-spaces" class="rounded overflow-hidden border border-[#DED8CE] p-3 bg-gradient-to-br from-[#EFECE6] via-[#E4DDD2] to-[#C9BEA9] flex flex-col gap-4">
+                <div class="flex justify-between font-mono text-[7.5px] text-[#57534E]">
+                  <span>01 · RESIDENTIAL</span>
+                  <span>280 M² · ALIBAUG</span>
+                </div>
+                <div>
+                  <div class="w-8 h-[1px] bg-[#1C1917]/50 mb-1" />
+                  <p class="text-[11px] font-semibold">Courtyard Lime Residence</p>
+                  <p class="text-[8.5px] text-[#57534E]">Travertine slab &amp; warm teak joinery</p>
+                </div>
+              </div>
+
+              <div class="rounded overflow-hidden border border-[#DED8CE] p-3 bg-gradient-to-br from-[#2B2825] via-[#3A3530] to-[#1C1917] text-[#F5F5F4] flex flex-col gap-4">
+                <div class="flex justify-between font-mono text-[7.5px] text-[#D6D3D1]">
+                  <span>02 · WORKSPACE</span>
+                  <span>140 M² · BENGALURU</span>
+                </div>
+                <div>
+                  <div class="w-8 h-[1px] bg-white/50 mb-1" />
+                  <p class="text-[11px] font-semibold">Quiet Timber Studio</p>
+                  <p class="text-[8.5px] text-[#D6D3D1]">Acoustic white oak &amp; north skylight</p>
+                </div>
+              </div>
+
+              <div id="m-kora-materials" class="bg-white border border-[#E5E0D8] rounded p-3 flex flex-col gap-2 text-[9px]">
+                <span class="font-semibold">Studio Material Philosophy</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-2.5 rounded-sm bg-[#E5DEC9]" />
+                  <div class="h-2.5 rounded-sm bg-[#B59A7B]" />
+                  <div class="h-2.5 rounded-sm bg-[#3E3A35]" />
+                </div>
+                <p class="text-[#57534E]">Lime plaster, Kota stone, natural white oak, and filtered daylight.</p>
+              </div>
+
+              <div id="m-kora-enquire" class="bg-[#1C1917] text-white rounded p-3 flex flex-col gap-2">
+                <p class="text-[10.5px] font-semibold">Start a Spatial Consultation</p>
+                <button type="button" class="demo-action-btn w-full text-center py-2 rounded bg-white text-[#1C1917] text-[9.5px] font-semibold">
+                  Book Consultation
+                </button>
+                <p class="demo-action-feedback hidden text-[8.5px] text-[#E5DEC9] text-center">
+                  Demo note: Studio consultation enquiry preview opened.
+                </p>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 bg-[#FAF8F5] border-t border-[#E5E0D8] text-[#78716C] text-[8px] text-center">
+              ATELIER KORA (Mobile Demo)
+            </div>
+          </div>
+        )}
+
+        {/* 5. MOBILE: EDUCATIONAL ACADEMY */}
+        {slug === 'educational-academy-website' && (
+          <div class="flex flex-col bg-white text-[#1E293B]">
+            <div class="px-3.5 py-1 bg-[#1E3A8A] text-white text-[7.5px] text-center">
+              Admissions Open · Next Cohort Counselling
+            </div>
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm px-3.5 py-2.5 border-b border-[#E2E8F0] flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[#1E3A8A]">Meridian Academy</span>
+              <button type="button" class="demo-mobile-menu-btn px-2.5 py-1 rounded-full border border-[#CBD5E1] text-[9px] font-semibold text-[#1E3A8A]">Menu</button>
+            </div>
+            <div class="demo-mobile-menu hidden px-3.5 py-2.5 bg-[#EFF6FF] border-b border-[#DBEAFE] flex-col gap-1.5 text-[10px] font-semibold text-[#1E3A8A]">
+              <button type="button" data-demo-mobile-scroll="m-acad-tracks" class="text-left">All Programs</button>
+              <button type="button" data-demo-mobile-scroll="m-acad-cta" class="text-left text-[#0F766E]">Request Prospectus</button>
+            </div>
+
+            <div class="p-3.5 bg-[#EFF6FF] border-b border-[#DBEAFE] flex flex-col gap-2">
+              <span class="text-[8px] font-mono font-semibold text-[#0F766E]">CAREER &amp; FOUNDATION TRACKS</span>
+              <p class="text-[14.5px] font-bold text-[#1E3A8A] leading-tight">
+                Structured Learning Tracks for Career Growth.
+              </p>
+              <p class="text-[9px] text-[#475569]">Clear curriculum guides, practical labs, and faculty mentorship.</p>
+            </div>
+
+            <div id="m-acad-tracks" class="p-3.5 flex flex-col gap-2.5">
+              <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded p-2.5">
+                <span class="text-[7.5px] font-mono text-[#0F766E]">12 WEEKS · HYBRID</span>
+                <p class="text-[10px] font-bold text-[#1E3A8A]">Data &amp; Computing Track</p>
+                <p class="text-[8.5px] text-[#64748B]">Hands-on analytics labs &amp; weekly evaluations.</p>
+              </div>
+              <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded p-2.5">
+                <span class="text-[7.5px] font-mono text-[#0F766E]">16 WEEKS · STUDIO</span>
+                <p class="text-[10px] font-bold text-[#1E3A8A]">Applied Product Design</p>
+                <p class="text-[8.5px] text-[#64748B]">Portfolio projects and design critique.</p>
+              </div>
+              <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded p-2.5">
+                <span class="text-[7.5px] font-mono text-[#0F766E]">8 WEEKS · WEEKEND</span>
+                <p class="text-[10px] font-bold text-[#1E3A8A]">Business Operations</p>
+                <p class="text-[8.5px] text-[#64748B]">Practical case workshops for graduates.</p>
+              </div>
+
+              <div id="m-acad-cta" class="bg-[#1E3A8A] text-white rounded p-3 flex flex-col gap-1.5 mt-1">
+                <p class="text-[10.5px] font-bold">Need Admissions Guidance?</p>
+                <button type="button" class="demo-action-btn w-full text-center py-2 rounded bg-[#0F766E] text-white text-[9.5px] font-semibold">
+                  Request Full Syllabus
+                </button>
+                <p class="demo-action-feedback hidden text-[8.5px] text-[#99F6E4] text-center">
+                  Demo note: Prospectus request preview triggered.
+                </p>
+              </div>
+            </div>
+            <div class="px-3.5 py-2 bg-[#0F172A] text-white/60 text-[8px] text-center">
+              MERIDIAN ACADEMY (Mobile Demo)
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<script is:inline>
+  (function () {
+    if (window.__digilenzeraDemoInitialized) return;
+    window.__digilenzeraDemoInitialized = true;
+
+    document.addEventListener('click', function (event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      // 1. Desktop demo nav smooth scroll inside viewport
+      const scrollTrigger = target.closest('[data-demo-scroll]');
+      if (scrollTrigger) {
+        const targetId = scrollTrigger.getAttribute('data-demo-scroll');
+        const browserFrame = scrollTrigger.closest('.demo-browser-frame');
+        const viewport = browserFrame?.querySelector('.demo-scroll-viewport');
+        const sectionEl = targetId && viewport ? viewport.querySelector('#' + targetId) : null;
+        if (viewport && sectionEl instanceof HTMLElement) {
+          const topOffset = Math.max(0, sectionEl.offsetTop - 44);
+          viewport.scrollTo({ top: topOffset, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      // 2. Mobile demo menu toggle
+      const mobileMenuBtn = target.closest('.demo-mobile-menu-btn');
+      if (mobileMenuBtn) {
+        const phoneFrame = mobileMenuBtn.closest('.demo-phone-frame');
+        const menuPanel = phoneFrame?.querySelector('.demo-mobile-menu');
+        if (menuPanel) {
+          const opening = menuPanel.classList.contains('hidden');
+          menuPanel.classList.toggle('hidden');
+          menuPanel.classList.toggle('flex', opening);
+          mobileMenuBtn.textContent = opening ? 'Close' : 'Menu';
+        }
+        return;
+      }
+
+      // 3. Mobile demo menu & CTA links scroll inside phone viewport and close menu
+      const mobileScrollTrigger = target.closest('[data-demo-mobile-scroll]');
+      if (mobileScrollTrigger) {
+        const targetId = mobileScrollTrigger.getAttribute('data-demo-mobile-scroll');
+        const phoneFrame = mobileScrollTrigger.closest('.demo-phone-frame');
+        const mobileViewport = phoneFrame?.querySelector('.demo-mobile-scroll');
+        const menuPanel = phoneFrame?.querySelector('.demo-mobile-menu');
+        const menuBtn = phoneFrame?.querySelector('.demo-mobile-menu-btn');
+        if (menuPanel && !menuPanel.classList.contains('hidden')) {
+          menuPanel.classList.add('hidden');
+          menuPanel.classList.remove('flex');
+          if (menuBtn) menuBtn.textContent = 'Menu';
+        }
+        const sectionEl = targetId && mobileViewport ? mobileViewport.querySelector('#' + targetId) : null;
+        if (mobileViewport && sectionEl instanceof HTMLElement) {
+          const topOffset = Math.max(0, sectionEl.offsetTop - 44);
+          mobileViewport.scrollTo({ top: topOffset, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      // 4. Ironbase Gym AM / PM shift switcher
+      const shiftBtn = target.closest('.gym-shift-btn');
+      if (shiftBtn) {
+        const shift = shiftBtn.getAttribute('data-gym-shift');
+        const frame = shiftBtn.closest('.demo-browser-frame');
+        if (!frame || !shift) return;
+        frame.querySelectorAll('.gym-shift-btn').forEach(function (b) {
+          const active = b.getAttribute('data-gym-shift') === shift;
+          b.classList.toggle('bg-[#EA580C]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('bg-white/10', !active);
+          b.classList.toggle('text-gray-300', !active);
+        });
+        const amList = frame.querySelector('.gym-shift-am');
+        const pmList = frame.querySelector('.gym-shift-pm');
+        if (amList && pmList) {
+          amList.classList.toggle('hidden', shift !== 'am');
+          amList.classList.toggle('flex', shift === 'am');
+          pmList.classList.toggle('hidden', shift !== 'pm');
+          pmList.classList.toggle('flex', shift === 'pm');
+        }
+        return;
+      }
+
+      // 5. Verdant Bistro live menu category filter
+      const bistroTab = target.closest('.bistro-tab');
+      if (bistroTab) {
+        const cat = bistroTab.getAttribute('data-bistro-cat');
+        const frame = bistroTab.closest('.demo-browser-frame');
+        if (!frame || !cat) return;
+        frame.querySelectorAll('.bistro-tab').forEach(function (t) {
+          const active = t.getAttribute('data-bistro-cat') === cat;
+          t.classList.toggle('bg-[#1F2D27]', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('font-semibold', active);
+          t.classList.toggle('bg-[#F3EDE2]', !active);
+          t.classList.toggle('text-[#1F2D27]', !active);
+        });
+        frame.querySelectorAll('[data-bistro-item]').forEach(function (item) {
+          const itemCat = item.getAttribute('data-bistro-item');
+          item.classList.toggle('hidden', cat !== 'all' && itemCat !== cat);
+        });
+        return;
+      }
+
+      // 6. Atelier Kora live space category filter
+      const koraTab = target.closest('.kora-tab');
+      if (koraTab) {
+        const cat = koraTab.getAttribute('data-kora-cat');
+        const frame = koraTab.closest('.demo-browser-frame');
+        if (!frame || !cat) return;
+        frame.querySelectorAll('.kora-tab').forEach(function (t) {
+          const active = t.getAttribute('data-kora-cat') === cat;
+          t.classList.toggle('bg-[#1C1917]', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('font-medium', active);
+          t.classList.toggle('bg-[#F5F5F4]', !active);
+          t.classList.toggle('text-[#57534E]', !active);
+        });
+        frame.querySelectorAll('[data-kora-item]').forEach(function (item) {
+          const itemCat = item.getAttribute('data-kora-item');
+          item.classList.toggle('hidden', cat !== 'all' && itemCat !== cat);
+        });
+        return;
+      }
+
+      // 7. Meridian Academy track filter
+      const acadTab = target.closest('.acad-tab');
+      if (acadTab) {
+        const track = acadTab.getAttribute('data-acad-track');
+        const frame = acadTab.closest('.demo-browser-frame');
+        if (!frame || !track) return;
+        frame.querySelectorAll('.acad-tab').forEach(function (t) {
+          const active = t.getAttribute('data-acad-track') === track;
+          t.classList.toggle('bg-[#1E3A8A]', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('font-semibold', active);
+          t.classList.toggle('bg-[#F1F5F9]', !active);
+          t.classList.toggle('text-[#475569]', !active);
+        });
+        frame.querySelectorAll('[data-acad-item]').forEach(function (item) {
+          const itemTrack = item.getAttribute('data-acad-item');
+          item.classList.toggle('hidden', track !== 'all' && itemTrack !== track);
+        });
+        return;
+      }
+
+      // 8. Demo CTA inline confirmation feedback
+      const actionBtn = target.closest('.demo-action-btn');
+      if (actionBtn) {
+        const container = actionBtn.closest('section, div');
+        const feedback = container?.querySelector('.demo-action-feedback');
+        if (feedback) {
+          feedback.classList.toggle('hidden');
+        }
+      }
+    });
+  })();
+</script>

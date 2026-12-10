@@ -1,0 +1,62 @@
+---
+export interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'dark-secondary' | 'white' | 'outline';
+  size?: 'md' | 'lg';
+  fullWidth?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'lg',
+  fullWidth = false,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const baseClasses =
+  'btn-interactive inline-flex items-center justify-center gap-gutter-sm rounded-full font-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed';
+
+const sizeClasses =
+  size === 'md' ? 'px-5 py-2.5 min-h-[44px] text-label-md' : 'px-7 py-3.5 min-h-[48px] text-label-lg';
+
+const variantClasses: Record<string, string> = {
+  primary:
+    'bg-accent text-on-accent border border-transparent hover:bg-accent-hover shadow-[0_8px_22px_-6px_rgba(0,119,230,0.45)]',
+  secondary:
+    'bg-surface text-primary border border-outline hover:bg-surface-container-low hover:border-accent/60 shadow-sm',
+  'dark-secondary':
+    'bg-white/15 text-white border border-white/35 hover:bg-white/25 hover:border-white/60 backdrop-blur-sm',
+  white:
+    'bg-white text-[#042F5F] border border-transparent hover:bg-[#F0F7FF] shadow-[0_10px_26px_-6px_rgba(4,47,95,0.28)]',
+  outline:
+    'bg-transparent text-primary border border-outline hover:bg-surface-container-low hover:border-accent/60',
+};
+
+const classes = [
+  baseClasses,
+  sizeClasses,
+  variantClasses[variant] ?? variantClasses.primary,
+  fullWidth ? 'w-full' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a id={id} href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button id={id} type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}

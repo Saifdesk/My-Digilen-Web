@@ -1,0 +1,11 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Optional static asset caching for Apache / Hostinger shared hosting
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

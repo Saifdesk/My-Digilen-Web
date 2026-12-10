@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { projects, projectCategories } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Our Work — DIGILENZERA"
+  description="Explore DIGILENZERA's interactive concept and demo website projects across Business, Fitness, Restaurant, Interior Design, and Academy categories."
+>
+  <PageHero
+    eyebrow="Interactive Concept Portfolio"
+    titlePrefix="Explore Real Layouts."
+    titleHighlight="Test Every Screen Live."
+    description="Browse interactive concept websites across Business, Fitness, Dining, Interior Design, and Education — every item below is a Concept / Demo Project."
+    compact={true}
+  />
+
+  <!-- Portfolio Gallery with Category Filters -->
+  <section class="bg-surface bg-light-grid py-section-mobile lg:py-section-desktop">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <!-- Category Filters -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter concept projects by category">
+        {
+          projectCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter={cat.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={
+                idx === 0
+                  ? 'filter-btn btn-interactive px-4 py-2.5 min-h-[44px] rounded-full border border-transparent bg-accent text-on-accent hover:bg-accent-hover font-label text-label-md shadow-sm'
+                  : 'filter-btn btn-interactive px-4 py-2.5 min-h-[44px] rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container hover:border-outline font-label text-label-md'
+              }
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Project Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        {
+          projects.map((project, index) => (
+            <ProjectCard
+              project={project}
+              showDescription={true}
+              ctaLabel="Open Interactive Demo"
+              featuredWide={index === projects.length - 1 && projects.length % 2 === 1}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Want a Website Tailored to Your Industry?"
+    description="Let's discuss your business goals and plan a clean, effective digital presence."
+  />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    if (!filterBtns.length || !cards.length) return;
+
+    filterBtns.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const filter = button.getAttribute('data-filter');
+
+        filterBtns.forEach(function (b) {
+          b.classList.remove('bg-accent', 'text-on-accent', 'hover:bg-accent-hover', 'border-transparent');
+          b.classList.add('bg-surface-container-low', 'text-on-surface', 'hover:bg-surface-container', 'border-outline-variant', 'hover:border-outline');
+          b.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.remove('bg-surface-container-low', 'text-on-surface', 'hover:bg-surface-container', 'border-outline-variant', 'hover:border-outline');
+        button.classList.add('bg-accent', 'text-on-accent', 'hover:bg-accent-hover', 'border-transparent');
+        button.setAttribute('aria-pressed', 'true');
+
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+            card.classList.add('is-visible');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  })();
+</script>

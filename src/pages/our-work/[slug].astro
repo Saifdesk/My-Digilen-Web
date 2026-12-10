@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { projects, type ProjectItem } from '../../data/projects';
+import { siteConfig } from '../../config/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const enquiryHref = `/contact/?service=${encodeURIComponent(project.serviceMatch)}`;
+const baseDomain = siteConfig.websiteDomain.replace(/\/+$/, '');
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseDomain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Our Work', item: `${baseDomain}/our-work/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: project.title,
+      item: `${baseDomain}/our-work/${project.slug}/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${project.title} — Concept Project — DIGILENZERA`}
+  description={project.overviewDescription}
+  extraSchema={breadcrumbSchema}
+>
+  <!-- Project Overview Header -->
+  <section class="bg-hero-friendly relative overflow-hidden py-section-mobile lg:py-16 border-b border-outline-variant">
+    <div class="bg-light-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-md">
+      <Breadcrumbs
+        tone="light"
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Our Work', href: '/our-work/' },
+          { label: project.title },
+        ]}
+      />
+
+      <a
+        href="/our-work/"
+        class="group/back inline-flex items-center gap-gutter-xs font-label text-label-md text-accent hover:text-accent-hover w-fit transition-all duration-150 active:opacity-80 py-1"
+      >
+        <span class="material-symbols-outlined text-title-md transition-transform duration-150 group-hover/back:-translate-x-0.5" aria-hidden="true">arrow_back</span>
+        <span>Back to Our Work</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+        <span class="font-mono text-[12px] px-3 py-1 rounded-full bg-surface border border-outline text-primary shadow-sm">
+          {project.badge}
+        </span>
+        <span class="font-mono text-[12px] text-accent">{project.categoryLabel}</span>
+      </div>
+
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+        {project.title}
+      </h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+        {project.overviewDescription}
+      </p>
+    </div>
+  </section>
+
+  <!-- Design Preview (Desktop & Mobile) -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm" data-reveal="image">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-primary">Desktop Preview</h2>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[11px] text-on-surface-variant hidden sm:inline">
+                Scroll inside preview &amp; click nav links
+              </span>
+              <button
+                id="expand-demo-btn"
+                type="button"
+                class="btn-interactive inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full bg-surface-container-low border border-outline-variant text-primary font-label text-label-sm hover:border-accent/50 hover:text-accent"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_full</span>
+                <span>Expand Preview</span>
+              </button>
+            </div>
+          </div>
+          <div
+            id="desktop-preview-slot"
+            class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md"
+          >
+            <ProjectPreview slug={project.slug} variant="desktop" interactive={true} />
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm" data-reveal="up" data-reveal-delay="1">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-primary">Mobile Preview</h2>
+            <span class="font-mono text-[11px] text-on-surface-variant">
+              Scroll &amp; tap Menu
+            </span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md">
+            <ProjectPreview slug={project.slug} variant="mobile" interactive={true} />
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-xs mt-gutter-xs">
+            <h3 class="font-title text-title-md text-primary">Included Structure</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+              {
+                project.structureHighlights.map((item) => (
+                  <li class="flex items-start gap-gutter-xs">
+                    <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">
+                      check
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Design Features -->
+  <section class="bg-surface-container-low py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-4 flex flex-col items-start gap-gutter-sm">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[12px] uppercase text-accent">
+          Concept Breakdown
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+          Key Design <span class="text-accent">Features</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+        {
+          project.features.map((feat, idx) => (
+            <article
+              data-reveal="card"
+              data-reveal-delay={idx % 2 === 0 ? undefined : '1'}
+              class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-xs"
+            >
+              <h3 class="font-headline text-headline-sm text-primary">{feat.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                {feat.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Interested in a Similar Website?"
+    description="Let's discuss how we can adapt a clean, business-focused layout for your organization."
+    primaryLabel="Discuss Your Project"
+    primaryHref={enquiryHref}
+  />
+
+  <!-- Fullscreen Desktop Preview Modal -->
+  <div
+    id="demo-fullscreen-modal"
+    class="hidden fixed inset-0 z-50 bg-brand/80 backdrop-blur-sm p-3 sm:p-6 lg:p-8 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-modal-title"
+  >
+    <div class="w-full max-w-6xl bg-surface border border-outline-variant rounded-2xl shadow-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[92dvh]">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full bg-accent-container text-accent shrink-0">
+            {project.badge}
+          </span>
+          <h2 id="demo-modal-title" class="font-title text-title-md text-primary truncate">
+            {project.title} — Desktop View
+          </h2>
+        </div>
+        <button
+          id="close-demo-modal-btn"
+          type="button"
+          aria-label="Close fullscreen preview"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[40px] rounded-full bg-surface-container-low border border-outline-variant text-primary font-label text-label-sm hover:border-accent/50 hover:text-accent transition-colors duration-150 shrink-0"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          <span>Close</span>
+        </button>
+      </div>
+      <div id="demo-fullscreen-host" class="min-h-0 flex-1 overflow-hidden"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const expandBtn = document.getElementById('expand-demo-btn');
+    const closeBtn = document.getElementById('close-demo-modal-btn');
+    const modal = document.getElementById('demo-fullscreen-modal');
+    const slot = document.getElementById('desktop-preview-slot');
+    const host = document.getElementById('demo-fullscreen-host');
+    if (!expandBtn || !closeBtn || !modal || !slot || !host) return;
+
+    const frame = slot.querySelector('.demo-browser-frame');
+    if (!frame) return;
+    const viewport = frame.querySelector('.demo-scroll-viewport');
+
+    function openModal() {
+      host.appendChild(frame);
+      if (viewport) {
+        viewport.classList.remove('h-[440px]', 'sm:h-[490px]', 'lg:h-[520px]');
+        viewport.classList.add('h-[74dvh]');
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (viewport) {
+        viewport.classList.remove('h-[74dvh]');
+        viewport.classList.add('h-[440px]', 'sm:h-[490px]', 'lg:h-[520px]');
+      }
+      slot.appendChild(frame);
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      expandBtn.focus();
+    }
+
+    expandBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

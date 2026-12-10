@@ -1,0 +1,41 @@
+---
+import type { FaqItem } from '../data/faqs';
+
+export interface Props {
+  items: FaqItem[];
+  openFirst?: boolean;
+}
+
+const { items, openFirst = true } = Astro.props;
+---
+
+<div class="flex flex-col gap-gutter-md">
+  {
+    items.map((item, index) => (
+      <details
+        class="group bg-surface border border-outline-variant rounded-2xl overflow-hidden transition-colors duration-150 hover:border-outline open:border-accent/50 shadow-[0_1px_3px_rgba(16,28,50,0.03)]"
+        open={openFirst && index === 0 ? true : undefined}
+      >
+        <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-surface-container-low/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-150">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-mono text-[12px] text-accent shrink-0 tabular-nums">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="font-title text-title-md text-primary text-left">{item.question}</span>
+          </div>
+          <span
+            class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0 transition-all duration-200 group-hover:border-accent/40 group-hover:text-accent group-open:bg-accent-container group-open:text-accent group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <span class="material-symbols-outlined text-[20px]">expand_more</span>
+          </span>
+        </summary>
+        <div class="px-gutter-lg pb-gutter-lg border-t border-outline-variant bg-surface-container-low/30">
+          <p class="font-body text-body-md text-on-surface-variant pt-gutter-md max-w-prose text-pretty">
+            {item.answer}
+          </p>
+        </div>
+      </details>
+    ))
+  }
+</div>

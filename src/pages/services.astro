@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { services, expandingCapabilities } from '../data/services';
+---
+
+<BaseLayout
+  title="Services — DIGILENZERA"
+  description="Explore DIGILENZERA's six core website design services — Business, Landing Page, Portfolio, Gym & Fitness, Restaurant & Cafe, and Industry-Specific Websites."
+>
+  <PageHero
+    eyebrow="Website Design Services"
+    titlePrefix="Clear, Category-Focused Websites"
+    titleHighlight="Made for Your Business."
+    description="Pick the website structure built for your business — from company sites and landing pages to gyms, restaurants, and studios."
+    compact={true}
+  />
+
+  <!-- Quick Category Jump Bar -->
+  <nav
+    aria-label="Jump to website service category"
+    class="bg-surface-container-low border-b border-outline-variant py-4"
+  >
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-wrap items-center gap-2">
+      <span class="font-mono text-[11.5px] uppercase tracking-wider text-on-surface-variant mr-1">
+        Jump to:
+      </span>
+      {
+        services.map((service) => (
+          <a
+            href={`#${service.id}`}
+            class="btn-interactive inline-flex items-center px-3.5 py-1.5 min-h-[38px] rounded-full bg-surface border border-outline-variant font-label text-label-sm text-primary hover:border-accent/50 hover:text-accent"
+          >
+            {service.shortTitle}
+          </a>
+        ))
+      }
+      <a
+        href="#digital-growth-capabilities"
+        class="btn-interactive inline-flex items-center px-3.5 py-1.5 min-h-[38px] rounded-full bg-accent-container border border-accent/25 font-label text-label-sm text-accent hover:bg-accent hover:text-on-accent"
+      >
+        Developing Capabilities
+      </a>
+    </div>
+  </nav>
+
+  <!-- 6 Primary Website Design Services -->
+  {
+    services.map((service, index) => {
+      const isAlt = index % 2 === 1;
+      const contactHref = `/contact/?service=${encodeURIComponent(service.selectValue)}`;
+      return (
+        <section
+          id={service.id}
+          class={`${
+            isAlt ? 'bg-surface-container-low' : 'bg-surface bg-light-grid'
+          } py-section-mobile lg:py-section-desktop border-b border-outline-variant scroll-mt-24`}
+        >
+          <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div data-reveal="up" class={`lg:col-span-6 flex flex-col gap-gutter-md ${isAlt ? 'lg:order-2' : ''}`}>
+              <span class="inline-flex items-center w-fit px-3 py-1 rounded-full bg-accent-container border border-accent/25 font-mono text-[12px] text-accent">
+                {service.tag}
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+                {service.title}
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                {service.fullDescription}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-sm">
+                <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm">
+                  <h3 class="font-title text-title-md text-primary mb-gutter-xs">Key Features</h3>
+                  <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+                    {service.keyFeatures.map((feat) => (
+                      <li class="flex items-start gap-gutter-xs">
+                        <span
+                          class="material-symbols-outlined text-accent text-title-md shrink-0"
+                          aria-hidden="true"
+                        >
+                          check
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md shadow-sm">
+                  <h3 class="font-title text-title-md text-primary mb-gutter-xs">Suitable For</h3>
+                  <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+                    {service.suitableFor.map((audience) => (
+                      <li class="flex items-start gap-gutter-xs">
+                        <span
+                          class="material-symbols-outlined text-accent text-title-md shrink-0"
+                          aria-hidden="true"
+                        >
+                          arrow_right
+                        </span>
+                        <span>{audience}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm">
+                <Button
+                  href={contactHref}
+                  variant="primary"
+                  size="md"
+                  class="w-full sm:w-auto px-7 py-3 min-h-[46px] text-label-lg"
+                >
+                  <span>Enquire Now</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </Button>
+              </div>
+            </div>
+
+            <div data-reveal="image" data-reveal-delay="1" class={`lg:col-span-6 ${isAlt ? 'lg:order-1' : ''}`}>
+              <div
+                class={`card-developer ${
+                  isAlt ? 'bg-surface' : 'bg-surface-container-low'
+                } border border-outline-variant rounded-2xl overflow-hidden shadow-sm`}
+              >
+                <div class="flex items-center justify-between px-4 py-2.5 border-b border-outline-variant bg-surface/80">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-on-surface-variant">{service.shortTitle}</span>
+                </div>
+                <div class="p-gutter-sm">
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width="1280"
+                    height="714"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="w-full aspect-[16/9] object-cover rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <!-- Developing Capabilities Section (Compact, Secondary to Core Website Design) -->
+  <section
+    id="digital-growth-capabilities"
+    class="bg-surface py-section-mobile lg:py-16 border-b border-outline-variant"
+  >
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md" data-reveal="up">
+        <div class="flex flex-col items-start gap-gutter-xs max-w-2xl">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] uppercase text-accent">
+            Developing Capabilities
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-primary text-balance">
+            More Ways to Support Your <span class="text-gradient-accent">Digital Growth</span>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Beyond website design, DIGILENZERA is continuously growing these additional digital capabilities.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant w-fit shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>Currently in Developing Stage</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        {
+          expandingCapabilities.map((cap, idx) => (
+            <article
+              data-reveal="card"
+              data-reveal-delay={idx % 4 === 0 ? undefined : String(idx % 4)}
+              class="card-developer bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md flex flex-col gap-gutter-sm h-full"
+            >
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <div class="w-10 h-10 rounded-xl bg-surface border border-outline-variant text-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    {cap.icon}
+                  </span>
+                </div>
+                <span class="font-mono text-label-sm px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant">
+                  Developing
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-primary">{cap.title}</h3>
+              <ul class="flex flex-col gap-1 font-body text-body-sm text-on-surface-variant">
+                {cap.items.map((item) => (
+                  <li class="flex items-center gap-gutter-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-2xl px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-sm text-on-surface text-pretty">
+          These areas represent the direction in which DIGILENZERA is expanding its digital capabilities. Our current primary focus remains on website design and development.
+        </p>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          <strong class="font-semibold text-primary">SEO note:</strong> Website projects include basic on-page HTML and metadata foundations; ongoing SEO campaigns are a separate developing capability and are not included automatically with every website build.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Not Sure Which Website Category Fits Best?"
+    description="Tell us a bit about your business and we will suggest a clean, practical website layout."
+    primaryLabel="Discuss Your Project"
+    primaryHref="/contact/"
+  />
+</BaseLayout>

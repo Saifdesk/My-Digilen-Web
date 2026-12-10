@@ -1,0 +1,475 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import HeroWebsiteShowcase from '../components/HeroWebsiteShowcase.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { services } from '../data/services';
+import { projects } from '../data/projects';
+import { homeProcessPreviewSteps } from '../data/process';
+import { faqs } from '../data/faqs';
+
+const featuredProjects = projects.filter((p) => p.featuredOnHome);
+const previewFaqs = faqs.filter((f) => f.featuredOnHome);
+
+const capabilityStripItems = [
+  'BUSINESS WEBSITES',
+  'HIGH-CONVERTING LANDING PAGES',
+  'PORTFOLIO WEBSITES',
+  'GYM & FITNESS WEBSITES',
+  'RESTAURANT & CAFE SITES',
+  'INDUSTRY-SPECIFIC SITES',
+  'MOBILE-FIRST RESPONSIVE UI',
+  'DIRECT WHATSAPP & CALL READY',
+];
+
+const whyChooseReasons = [
+  {
+    number: '01',
+    icon: 'design_services',
+    title: 'Design That Builds Instant Trust',
+    description:
+      'Clean layouts, sharp typography, and clear visual hierarchy so visitors take your business seriously within seconds.',
+  },
+  {
+    number: '02',
+    icon: 'touch_app',
+    title: 'Built Around Customer Action',
+    description:
+      'Simple navigation and well-placed contact buttons that guide visitors straight to calling, messaging, or enquiring.',
+  },
+  {
+    number: '03',
+    icon: 'devices',
+    title: 'Smooth on Every Phone & Screen',
+    description:
+      'Tailored for mobile, tablet, and desktop screens so menus, headlines, and buttons feel effortless everywhere.',
+  },
+  {
+    number: '04',
+    icon: 'forum',
+    title: 'Honest Process, Clear Milestones',
+    description:
+      'Step-by-step updates from requirement call to launch, with straightforward communication and zero confusion.',
+  },
+];
+
+const includedBuildStandards = [
+  {
+    icon: 'devices',
+    title: '360px–1440px Responsive UI',
+    detail: 'Tested across phones, tablets, laptops, and desktop screens with zero side scrolling.',
+  },
+  {
+    icon: 'search_check',
+    title: 'On-Page SEO Foundations',
+    detail: 'Clean HTML headings, unique page titles, meta descriptions, image alt tags, and XML sitemap.',
+  },
+  {
+    icon: 'speed',
+    title: 'Fast Static Performance',
+    detail: 'Lightweight pages with zero server bloat, loading fast on standard shared hosting.',
+  },
+  {
+    icon: 'chat',
+    title: 'WhatsApp, Call & Email Ready',
+    detail: 'One-tap direct contact options so interested visitors can reach your business in seconds.',
+  },
+  {
+    icon: 'verified_user',
+    title: 'Sharp Contrast & Easy Reading',
+    detail: 'Crisp typography and effortless keyboard/tap navigation so every visitor browses comfortably.',
+  },
+  {
+    icon: 'cloud_done',
+    title: 'Hostinger & SSL Ready',
+    detail: 'Ready for smooth web hosting deployment with SSL-friendly paths and optimized assets.',
+  },
+];
+---
+
+<BaseLayout
+  title="DIGILENZERA — Custom Business Website Design Studio"
+  description="DIGILENZERA designs clean, fast, mobile-friendly websites for businesses, gyms, restaurants, portfolios, and local brands — built to look trustworthy and bring direct enquiries."
+>
+  <!-- Section 1: Bright, Instant-Clarity Hero -->
+  <section class="bg-hero-friendly relative overflow-hidden border-b border-outline-variant py-section-mobile lg:py-16">
+    <div class="bg-light-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md lg:gap-gutter-lg">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-outline font-mono text-[12px] tracking-wider uppercase text-accent shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>Website Design Studio • India &amp; Worldwide</span>
+        </span>
+
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+          We Design Websites That{' '}
+          <span class="text-gradient-accent">Win Clients &amp; Grow Your Business.</span>
+        </h1>
+
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          Fast, mobile-friendly websites for local businesses, gyms, restaurants, portfolios, and growing brands — crafted to earn trust and turn visitors into direct WhatsApp, call, and email enquiries.
+        </p>
+
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+          <Button href="/services/" variant="primary">
+            <span>Explore Our Services</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </Button>
+          <Button href="/contact/" variant="secondary">Discuss Your Project</Button>
+        </div>
+
+        <!-- Instant Clarity: What We Build (Clickable Category Chips Above the Fold) -->
+        <div class="flex flex-col gap-2 pt-gutter-xs w-full">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
+            What we build — click a category:
+          </span>
+          <div class="flex flex-wrap items-center gap-2" aria-label="Website design categories">
+            {
+              services.map((s) => (
+                <a
+                  href={`/services/#${s.id}`}
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-accent/60 hover:text-accent font-label text-[12.5px] text-primary shadow-sm transition-colors duration-150"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{s.shortTitle}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <HeroWebsiteShowcase />
+      </div>
+    </div>
+  </section>
+
+  <!-- Crisp Light-Sky Capability Ticker Strip -->
+  <div class="bg-accent-container text-primary border-b border-outline-variant py-3.5 select-none">
+    <div class="marquee-shell max-w-full">
+      <div class="marquee-track font-mono text-[12px] tracking-[0.14em] uppercase items-center font-medium">
+        {
+          [0, 1].map((dupIdx) => (
+            <div class="flex items-center gap-6 pr-6" aria-hidden={dupIdx === 1 ? 'true' : undefined}>
+              {capabilityStripItems.map((item) => (
+                <span class="inline-flex items-center gap-6 whitespace-nowrap">
+                  <span>{item}</span>
+                  <span class="text-accent" aria-hidden="true">✦</span>
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Plain-English Studio Introduction + Showcase -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg" data-reveal="up">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-container text-accent font-mono text-[12px] tracking-wider uppercase">
+          Why a Strong Website Matters
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+          A Website That Works <span class="text-gradient-accent">As Hard As You Do.</span>
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          When customers search for your business online, your website is often their very first impression. DIGILENZERA replaces cluttered templates with crisp, fast-loading websites designed around what your customers actually look for.
+        </p>
+        <Button href="/about/" variant="secondary">
+          <span>Know More About Us</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </Button>
+      </div>
+
+      <div class="lg:col-span-6" data-reveal="image" data-reveal-delay="1">
+        <div class="card-developer bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-md">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-surface-container-low border-b border-outline-variant">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="font-mono text-[11px] text-on-surface-variant">Multi-Device Responsive Craft</span>
+          </div>
+          <div class="p-3 bg-surface-container-low/50">
+            <img
+              src="/images/hero-showcase.webp"
+              alt="DIGILENZERA multi-device responsive website design showcase"
+              width="1200"
+              height="896"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto rounded-lg object-cover border border-outline-variant"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Services Overview -->
+  <section class="bg-surface-container-low bg-light-grid py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md" data-reveal="up">
+        <div class="flex flex-col items-start gap-gutter-sm max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[12px] tracking-wider uppercase text-accent">
+            Our Services
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+            Six Focused Website Categories. <span class="text-gradient-accent">Built Around You.</span>
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="btn-interactive inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:border-accent/50 hover:text-accent w-fit"
+        >
+          <span>View All Services</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        {services.map((service, idx) => <ServiceCard service={service} index={idx} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Why Businesses Choose DIGILENZERA + Included Standards -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl flex flex-col items-start gap-gutter-sm" data-reveal="up">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] tracking-wider uppercase text-accent">
+          Why DIGILENZERA
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+          Thoughtful Design That <span class="text-gradient-accent">Earns Visitor Trust</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        {
+          whyChooseReasons.map((reason, idx) => (
+            <article
+              data-reveal="card"
+              data-reveal-delay={idx % 4 === 0 ? undefined : String(idx % 4)}
+              class="card-developer group relative overflow-hidden bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md h-full"
+            >
+              <div
+                class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                aria-hidden="true"
+              ></div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl bg-accent-container border border-accent/25 text-accent flex items-center justify-center shadow-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    {reason.icon}
+                  </span>
+                </div>
+                <span class="font-mono text-mono-md text-accent tabular-nums">{reason.number}</span>
+              </div>
+              <h3 class="font-title text-title-md text-primary">{reason.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                {reason.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Technical Standards Strip: Included in Every Website -->
+      <div
+        data-reveal="up"
+        class="rounded-2xl bg-surface-container-low border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg"
+      >
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[12px] tracking-wider uppercase text-accent">
+              WHAT EVERY WEBSITE INCLUDES
+            </span>
+            <h3 class="font-headline text-headline-sm text-primary">
+              Practical Foundations Built Into Every Project
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[11.5px] text-on-surface-variant w-fit">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Standard Build Baseline</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          {
+            includedBuildStandards.map((std) => (
+              <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded-lg bg-accent-container text-accent flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    {std.icon}
+                  </span>
+                </span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-md text-primary">{std.title}</span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    {std.detail}
+                  </span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Selected Projects -->
+  <section class="bg-surface-container-low py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md" data-reveal="up">
+        <div class="flex flex-col items-start gap-gutter-sm max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[12px] tracking-wider uppercase text-accent">
+            Portfolio Showcase
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+            Interactive Concept Demos. <span class="text-gradient-accent">Explore Before You Start.</span>
+          </h2>
+        </div>
+        <a
+          href="/our-work/"
+          class="btn-interactive inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:border-accent/50 hover:text-accent w-fit"
+        >
+          <span>Explore All Demo Projects</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        {
+          featuredProjects.map((project) => (
+            <ProjectCard project={project} showDescription={false} ctaLabel="Open Interactive Demo" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Our Process Preview -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md" data-reveal="up">
+        <div class="flex flex-col items-start gap-gutter-sm max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] tracking-wider uppercase text-accent">
+            Our Process
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+            From First Chat to <span class="text-gradient-accent">Live Website</span>
+          </h2>
+        </div>
+        <a
+          href="/our-process/"
+          class="btn-interactive inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary hover:border-accent/50 hover:text-accent w-fit"
+        >
+          <span>See All 7 Stages</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="relative">
+        <div
+          class="hidden lg:block absolute top-10 inset-x-10 h-px bg-gradient-to-r from-accent/30 via-[#38BDF8]/50 to-accent/30 pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <ol class="relative grid grid-cols-1 lg:grid-cols-5 gap-gutter-md items-stretch">
+          {
+            homeProcessPreviewSteps.map((step, idx) => (
+              <li
+                data-reveal="card"
+                data-reveal-delay={idx % 4 === 0 ? undefined : String(idx % 4)}
+                class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm"
+              >
+                <span class="inline-flex items-center w-fit px-2.5 py-1 rounded-full bg-accent-container font-mono text-[12px] text-accent tabular-nums">
+                  STEP {step.number}
+                </span>
+                <h3 class="font-headline text-headline-sm text-primary pt-1">{step.title}</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  {step.description}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: About DIGILENZERA Preview -->
+  <section class="bg-surface-container-low py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6" data-reveal="image">
+        <div class="card-developer bg-surface border border-outline-variant rounded-2xl p-3 shadow-sm">
+          <img
+            src="/images/studio-workspace.webp"
+            alt="DIGILENZERA minimal digital studio workspace"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/9] object-cover rounded-xl"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg" data-reveal="up" data-reveal-delay="1">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[12px] tracking-wider uppercase text-accent">
+          About DIGILENZERA
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+          Practical Design. Clean Code. <span class="text-gradient-accent">Zero Fluff.</span>
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          We work directly with small and medium businesses, founders, and local brands in India and worldwide — crafting clear, trustworthy websites that turn visitors into real conversations.
+        </p>
+        <Button href="/about/" variant="secondary">
+          <span>Discover DIGILENZERA</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: FAQ Preview -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md" data-reveal="up">
+        <div class="flex flex-col items-start gap-gutter-sm">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] tracking-wider uppercase text-accent">
+            FAQs
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+            Questions Businesses <span class="text-gradient-accent">Usually Ask</span>
+          </h2>
+        </div>
+        <a
+          href="/faqs/"
+          class="btn-interactive inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary hover:border-accent/50 hover:text-accent w-fit"
+        >
+          <span>View All FAQs</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <FaqAccordion items={previewFaqs} openFirst={true} />
+    </div>
+  </section>
+
+  <!-- Section 9: Contact CTA -->
+  <CtaBanner
+    title="Ready to Launch a Website Your Customers Trust?"
+    description="Share what your business offers and which style fits best — connect directly via WhatsApp, call, or email."
+    primaryLabel="Start Your Project"
+    primaryHref="/contact/"
+    secondaryLabel="Explore Services"
+    secondaryHref="/services/"
+  />
+</BaseLayout>

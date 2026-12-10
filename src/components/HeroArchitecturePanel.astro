@@ -1,0 +1,144 @@
+---
+const funnelStages = [
+  { icon: 'travel_explore', title: 'DISCOVER', sub: 'Stage 01' },
+  { icon: 'code_blocks', title: 'ENGINEER', sub: 'Stage 02' },
+  { icon: 'rocket_launch', title: 'LAUNCH', sub: 'Stage 03' },
+];
+
+const ascendingBars = [34, 42, 38, 50, 58, 54, 68, 76, 72, 86, 92, 98];
+---
+
+<div class="relative py-4 sm:py-8 sm:px-4" data-parallax="hero">
+  <!-- Ambient Radial Glow Behind Panel -->
+  <div
+    class="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,rgba(56,189,248,0.22),rgba(40,100,216,0.08)_45%,transparent_75%)] blur-xl"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Top-Right Floating Glass Chip -->
+  <div
+    class="hidden sm:flex items-center gap-2.5 absolute top-1 right-0 z-20 rounded-xl bg-[#0E1E3A]/95 border border-white/15 px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(0,0,0,0.55)] backdrop-blur-md"
+    aria-hidden="true"
+  >
+    <span class="w-8 h-8 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#38BDF8] flex items-center justify-center">
+      <span class="material-symbols-outlined text-[18px]">devices</span>
+    </span>
+    <div class="flex flex-col leading-tight">
+      <span class="text-[12px] font-semibold text-white">Responsive UI</span>
+      <span class="font-mono text-[11px] text-[#94A3B8]">360px – 1440px</span>
+    </div>
+  </div>
+
+  <!-- Main Architectural Framework Card -->
+  <div class="relative z-10 rounded-2xl bg-[#0C1932]/95 border border-white/15 p-5 sm:p-6 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)] backdrop-blur-md flex flex-col gap-4">
+    <!-- Top Bar -->
+    <div class="flex flex-wrap items-start justify-between gap-2 sm:pr-44">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-[#38BDF8]">
+            STUDIO ARCHITECTURE
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16294D] border border-[#38BDF8]/30 font-mono text-[10.5px] text-[#BAE6FD]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true"></span>
+            <span>Built by DIGILENZERA</span>
+          </span>
+        </div>
+        <span class="font-headline text-[17px] sm:text-[18px] font-bold text-white">
+          From Idea to Live Presence
+        </span>
+      </div>
+    </div>
+
+    <!-- Glowing Engineering Chart Container -->
+    <div class="rounded-xl bg-[#081226]/90 border border-white/10 p-4 flex flex-col gap-4">
+      <div class="flex items-center justify-between text-[11px] font-mono text-[#94A3B8]">
+        <span>STRUCTURE → UI CRAFT → LAUNCH</span>
+        <span class="text-[#38BDF8]">Static Speed</span>
+      </div>
+
+      <!-- SVG Ascending Trajectory Line + Gradient Fill -->
+      <svg
+        viewBox="0 0 360 96"
+        class="w-full h-24 overflow-visible"
+        role="img"
+        aria-label="Structured website delivery progression from discovery through launch"
+      >
+        <defs>
+          <linearGradient id="digilan-area-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#2864D8" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="digilan-line-stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2864D8" />
+            <stop offset="100%" stop-color="#38BDF8" />
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="24" x2="360" y2="24" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+        <line x1="0" y1="54" x2="360" y2="54" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+        <line x1="0" y1="84" x2="360" y2="84" stroke="rgba(148,163,184,0.12)" />
+        <path
+          d="M 8 78 L 54 62 L 96 68 L 146 46 L 194 52 L 248 28 L 296 34 L 352 10 L 352 90 L 8 90 Z"
+          fill="url(#digilan-area-fill)"
+        />
+        <polyline
+          fill="none"
+          stroke="url(#digilan-line-stroke)"
+          stroke-width="2.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="8,78 54,62 96,68 146,46 194,52 248,28 296,34 352,10"
+        />
+        <circle cx="146" cy="46" r="3.5" fill="#38BDF8" />
+        <circle cx="248" cy="28" r="3.5" fill="#38BDF8" />
+        <circle cx="352" cy="10" r="4.5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.5" />
+      </svg>
+
+      <!-- Ascending Build Progress Bars -->
+      <div class="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-11 pt-1" aria-hidden="true">
+        {
+          ascendingBars.map((height) => (
+            <div
+              class="rounded-t bg-gradient-to-t from-[#1D4ED8] to-[#38BDF8] opacity-90"
+              style={`height: ${height}%;`}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 3 Inset Workflow Stage Cards -->
+    <div class="grid grid-cols-3 gap-2.5">
+      {
+        funnelStages.map((stage) => (
+          <div class="rounded-lg bg-[#09152B] border border-white/10 px-2.5 py-3 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[#38BDF8] text-[18px]" aria-hidden="true">
+              {stage.icon}
+            </span>
+            <span class="font-mono text-[10.5px] sm:text-[11px] font-semibold tracking-wider text-white">
+              {stage.title}
+            </span>
+            <span class="text-[11px] text-[#94A3B8]">{stage.sub}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="text-center sm:text-right sm:pl-44 font-mono text-[11px] text-[#94A3B8]">
+      Structured sections • Ready for Hostinger
+    </p>
+  </div>
+
+  <!-- Bottom-Left Floating Glass Chip -->
+  <div
+    class="hidden sm:flex items-center gap-2.5 absolute bottom-1 left-0 z-20 rounded-xl bg-[#0E1E3A]/95 border border-white/15 px-3.5 py-2.5 shadow-[0_14px_30px_-8px_rgba(0,0,0,0.55)] backdrop-blur-md"
+    aria-hidden="true"
+  >
+    <span class="w-8 h-8 rounded-lg bg-[#166534]/40 border border-[#4ADE80]/30 text-[#4ADE80] flex items-center justify-center">
+      <span class="material-symbols-outlined text-[18px]">bolt</span>
+    </span>
+    <div class="flex flex-col leading-tight">
+      <span class="text-[12px] font-semibold text-white">Clean Codebase</span>
+      <span class="font-mono text-[11px] text-[#94A3B8]">Fast Static Output</span>
+    </div>
+  </div>
+</div>

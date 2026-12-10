@@ -1,0 +1,32 @@
+---
+export interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 34, class: className = '' } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="14 14 74 74"
+  width={size}
+  height={size}
+  fill="none"
+  aria-hidden="true"
+  class={`shrink-0 transition-transform duration-150 dark:drop-shadow-[0_0_10px_rgba(56,189,248,0.28)] ${className}`}
+  style={`width: ${size}px; height: ${size}px;`}
+>
+  <path
+    d="M18 18.5L40 32V66L18 81V18.5Z"
+    class="fill-[#042F5F] dark:fill-[#1D63B8] transition-colors duration-150"
+  />
+  <path
+    d="M18 18.5H49C71.5 18.5 84.5 32.5 84.5 50.5C84.5 53 84 55.5 81.8 58L65 47.6L40 32L18 18.5Z"
+    class="fill-[#008CFF] dark:fill-[#56C2FF] transition-colors duration-150"
+  />
+  <path
+    d="M65 47.6L81.8 58C77 73.5 64 83.5 47.5 83.5H40V66L65 47.6Z"
+    class="fill-[#084B96] dark:fill-[#2B85EB] transition-colors duration-150"
+  />
+</svg>

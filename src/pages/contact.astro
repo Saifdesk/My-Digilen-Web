@@ -1,0 +1,507 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { services } from '../data/services';
+import {
+  siteConfig,
+  hasConfiguredEmail,
+  hasConfiguredPhone,
+  getWhatsAppDigits,
+  getActiveSocialLinks,
+} from '../config/site';
+
+const emailConfigured = hasConfiguredEmail();
+const phoneConfigured = hasConfiguredPhone();
+const whatsappDigits = getWhatsAppDigits();
+const whatsappConfigured = whatsappDigits.length > 0;
+const socialLinks = getActiveSocialLinks();
+
+const defaultMessage =
+  'Hello DIGILENZERA, I would like to discuss a website project for my business.';
+const defaultWhatsAppHref = whatsappConfigured
+  ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(defaultMessage)}`
+  : undefined;
+const defaultEmailHref = emailConfigured
+  ? `mailto:${siteConfig.businessEmail}?subject=${encodeURIComponent(
+      'Website Project Enquiry — DIGILENZERA'
+    )}&body=${encodeURIComponent(defaultMessage)}`
+  : undefined;
+---
+
+<BaseLayout
+  title="Contact Us — DIGILENZERA"
+  description="Reach out directly to DIGILENZERA via WhatsApp, phone call, or email to discuss your business website, landing page, or industry-specific website project."
+>
+  <PageHero
+    eyebrow="Direct Contact Hub"
+    titlePrefix="Pick Your Service."
+    titleHighlight="Connect in One Tap."
+    description="Select the type of website you need below to auto-prepare your message, then reach us straight on WhatsApp, phone call, or email."
+    compact={true}
+  />
+
+  <!-- Direct Contact Hub -->
+  <section class="bg-surface bg-light-grid py-section-mobile lg:py-section-desktop">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Column: Info, Process & Socials -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-primary">Get in Touch</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Whether you are launching a new business website or refreshing an existing one, we work with small and medium businesses, startups, and local brands directly.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-xl bg-accent-container border border-accent/20 text-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary">Remote Collaboration</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                {siteConfig.businessLocation}. Share a short summary on WhatsApp, call us directly, or send an email to discuss scope and timelines.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-primary">What Happens When You Reach Out</span>
+            <ol class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-mono-md text-accent shrink-0">01.</span>
+                <span>Tell us your business category, website goals, and required pages.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-mono-md text-accent shrink-0">02.</span>
+                <span>We discuss structure, content readiness, and timeline via WhatsApp, call, or email.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-mono-md text-accent shrink-0">03.</span>
+                <span>We share a clear scope outline and written quotation before starting.</span>
+              </li>
+            </ol>
+          </div>
+
+          {
+            socialLinks.length > 0 && (
+              <div class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-primary">Social Profiles</span>
+                <div class="flex flex-wrap gap-gutter-md">
+                  {socialLinks.map((social) => (
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-label text-label-md text-accent hover:text-accent-hover underline"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Quick Message Builder + WhatsApp / Phone / Email Channels -->
+      <div class="lg:col-span-7">
+        <div
+          id="direct-contact-hub"
+          data-whatsapp-digits={whatsappDigits}
+          data-email={siteConfig.businessEmail}
+          class="bg-surface border border-outline-variant rounded-2xl p-gutter-lg lg:p-gutter-xl shadow-[0_12px_36px_-16px_rgba(16,28,50,0.12)] flex flex-col gap-gutter-lg"
+        >
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-md text-accent">DIRECT CONTACT CHANNELS</span>
+            <h2 class="font-headline text-headline-md text-primary">
+              Choose Service &amp; Connect Directly
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Pick the service you need below—your WhatsApp message and email template will update automatically.
+            </p>
+          </div>
+
+          <!-- Quick Service Pill Selector (Synced with Dropdown) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Quick Select Service</span>
+            <div
+              id="contact-service-pills"
+              class="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Quick select website service"
+            >
+              <button
+                type="button"
+                data-service-pill="General Website Enquiry"
+                aria-pressed="true"
+                class="contact-service-pill btn-interactive px-3.5 py-1.5 min-h-[38px] rounded-full border border-transparent bg-accent text-on-accent font-label text-label-sm shadow-sm"
+              >
+                General Enquiry
+              </button>
+              {
+                services.map((s) => (
+                  <button
+                    type="button"
+                    data-service-pill={s.selectValue}
+                    aria-pressed="false"
+                    class="contact-service-pill btn-interactive px-3.5 py-1.5 min-h-[38px] rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-accent/50 hover:text-accent font-label text-label-sm"
+                  >
+                    {s.shortTitle}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Service & Short Note Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="contact-service" class="font-label text-label-md text-primary">
+                Service Interested In
+              </label>
+              <select
+                id="contact-service"
+                name="service"
+                class="select-native w-full rounded border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none truncate"
+              >
+                <option value="General Website Enquiry">General Website Enquiry</option>
+                {
+                  services.map((s) => (
+                    <option value={s.selectValue}>{s.selectValue}</option>
+                  ))
+                }
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="contact-note" class="font-label text-label-md text-primary">
+                Brief Business Note <span class="font-body text-body-sm text-on-surface-variant font-normal">(Optional)</span>
+              </label>
+              <input
+                id="contact-note"
+                name="note"
+                type="text"
+                maxlength="140"
+                placeholder="e.g. 5-page site for our clinic"
+                class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Prepared Message Preview + Copy Button -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary">Prepared Message</span>
+              <button
+                id="copy-message-btn"
+                type="button"
+                class="btn-interactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface border border-outline text-primary font-label text-label-sm hover:border-accent/50"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span id="copy-message-label">Copy Message</span>
+              </button>
+            </div>
+            <p id="prepared-message-preview" class="font-body text-body-sm text-on-surface text-pretty">
+              {defaultMessage}
+            </p>
+          </div>
+
+          <!-- 3 Direct Contact Cards: WhatsApp, Phone, Email -->
+          <div class="flex flex-col gap-gutter-md">
+            {/* 1. WhatsApp */}
+            {
+              whatsappConfigured ? (
+                <a
+                  id="direct-whatsapp-link"
+                  href={defaultWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-interactive group bg-success-container/50 border border-success/40 rounded-2xl p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-sm sm:gap-gutter-md hover:border-success"
+                >
+                  <div class="flex items-start gap-gutter-sm sm:gap-gutter-md min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-title text-title-md text-primary">Chat on WhatsApp</span>
+                      <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                        Direct message with pre-filled service details
+                      </span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-success text-title-md shrink-0 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </a>
+              ) : (
+                <div
+                  id="direct-whatsapp-unconfigured"
+                  class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-lg flex items-start gap-gutter-md"
+                >
+                  <div class="w-11 h-11 rounded-xl bg-success-container text-success flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-primary">WhatsApp</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">
+                      WhatsApp chat will become active once <code class="font-mono text-label-sm">PUBLIC_WHATSAPP_NUMBER</code> is configured in <code class="font-mono text-label-sm">.env</code>.
+                    </span>
+                  </div>
+                </div>
+              )
+            }
+
+            {/* 2. Phone Call */}
+            {
+              phoneConfigured ? (
+                <a
+                  id="direct-phone-link"
+                  href={`tel:${siteConfig.phoneNumber.replace(/[^\d+]/g, '')}`}
+                  class="btn-interactive group bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-sm sm:gap-gutter-md hover:border-accent/60"
+                >
+                  <div class="flex items-start gap-gutter-sm sm:gap-gutter-md min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-brand text-on-brand flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-title text-title-md text-primary">Call Directly</span>
+                      <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                        Speak directly with us on phone call
+                      </span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-accent text-title-md shrink-0 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </a>
+              ) : (
+                <div
+                  id="direct-phone-unconfigured"
+                  class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-lg flex items-start gap-gutter-md"
+                >
+                  <div class="w-11 h-11 rounded-xl bg-accent-container text-accent flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-primary">Phone Call</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">
+                      Direct phone calling will become active once <code class="font-mono text-label-sm">PUBLIC_PHONE_NUMBER</code> is configured in <code class="font-mono text-label-sm">.env</code>.
+                    </span>
+                  </div>
+                </div>
+              )
+            }
+
+            {/* 3. Email (Direct Link + Copy Email Button) */}
+            {
+              emailConfigured ? (
+                <div class="group bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm sm:gap-gutter-md hover:border-accent/60 transition-colors duration-150">
+                  <a
+                    id="direct-email-link"
+                    href={defaultEmailHref}
+                    class="flex items-start gap-gutter-sm sm:gap-gutter-md min-w-0 flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl"
+                  >
+                    <div class="w-11 h-11 rounded-xl bg-accent text-on-accent flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-title text-title-md text-primary group-hover:text-accent transition-colors">
+                        Send an Email
+                      </span>
+                      <span class="font-body text-body-sm text-accent break-all">
+                        {siteConfig.businessEmail}
+                      </span>
+                    </div>
+                  </a>
+                  <div class="flex items-center justify-end gap-2 shrink-0 pl-14 sm:pl-0">
+                    <button
+                      id="copy-email-btn"
+                      type="button"
+                      data-email-copy={siteConfig.businessEmail}
+                      class="btn-interactive inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-surface border border-outline text-primary font-label text-label-sm hover:border-accent/60 hover:text-accent"
+                    >
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                      <span id="copy-email-label">Copy Email</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  id="direct-email-unconfigured"
+                  class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-lg flex items-start gap-gutter-md"
+                >
+                  <div class="w-11 h-11 rounded-xl bg-accent-container text-accent flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-primary">Email</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">
+                      Direct email enquiries will become active once <code class="font-mono text-label-sm">PUBLIC_CONTACT_EMAIL</code> is configured in <code class="font-mono text-label-sm">.env</code>.
+                    </span>
+                  </div>
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const hub = document.getElementById('direct-contact-hub');
+    const serviceSelect = document.getElementById('contact-service');
+    const noteInput = document.getElementById('contact-note');
+    const previewEl = document.getElementById('prepared-message-preview');
+    const whatsappLink = document.getElementById('direct-whatsapp-link');
+    const emailLink = document.getElementById('direct-email-link');
+    const copyBtn = document.getElementById('copy-message-btn');
+    const copyLabel = document.getElementById('copy-message-label');
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailLabel = document.getElementById('copy-email-label');
+    const servicePills = Array.from(document.querySelectorAll('.contact-service-pill'));
+    if (!hub || !serviceSelect || !previewEl) return;
+
+    function syncServicePills() {
+      const currentVal = serviceSelect.value;
+      servicePills.forEach(function (pill) {
+        const pillVal = pill.getAttribute('data-service-pill');
+        const active = pillVal === currentVal;
+        pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+        pill.classList.toggle('bg-accent', active);
+        pill.classList.toggle('text-on-accent', active);
+        pill.classList.toggle('border-transparent', active);
+        pill.classList.toggle('shadow-sm', active);
+        pill.classList.toggle('bg-surface-container-low', !active);
+        pill.classList.toggle('text-on-surface', !active);
+        pill.classList.toggle('border-outline-variant', !active);
+      });
+    }
+
+    // Preselect service from ?service= query parameter
+    const params = new URLSearchParams(window.location.search);
+    const rawService = (params.get('service') || '').trim();
+    if (rawService) {
+      const aliasMap = {
+        'industry-specific website': 'Industry-Specific Informational Website',
+        'industry-specific informational websites': 'Industry-Specific Informational Website',
+        'industry-specific': 'Industry-Specific Informational Website',
+        'business website': 'Business Website',
+        'business website design': 'Business Website',
+        'landing page': 'Landing Page',
+        'landing page design': 'Landing Page',
+        'portfolio website': 'Portfolio Website',
+        'portfolio website design': 'Portfolio Website',
+        'gym & fitness website': 'Gym & Fitness Website',
+        'restaurant & cafe website': 'Restaurant & Cafe Website',
+      };
+      const normalized = aliasMap[rawService.toLowerCase()] || rawService;
+      const options = Array.from(serviceSelect.options);
+      const match = options.find((opt) => opt.value.toLowerCase() === normalized.toLowerCase());
+      if (match) {
+        serviceSelect.value = match.value;
+      }
+    }
+
+    servicePills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        const targetVal = pill.getAttribute('data-service-pill');
+        if (!targetVal) return;
+        serviceSelect.value = targetVal;
+        syncServicePills();
+        syncChannelLinks();
+      });
+    });
+
+    function buildMessage() {
+      const selectedService = serviceSelect.value || 'General Website Enquiry';
+      const note = (noteInput?.value || '').trim();
+      let msg =
+        selectedService === 'General Website Enquiry'
+          ? 'Hello DIGILENZERA, I would like to discuss a website project for my business.'
+          : 'Hello DIGILENZERA, I am interested in a ' + selectedService + ' project for my business.';
+      if (note) {
+        msg += ' Details: ' + note;
+      }
+      return msg;
+    }
+
+    function syncChannelLinks() {
+      const message = buildMessage();
+      previewEl.textContent = message;
+
+      const waDigits = (hub.getAttribute('data-whatsapp-digits') || '').trim();
+      if (whatsappLink && waDigits) {
+        whatsappLink.setAttribute(
+          'href',
+          'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(message)
+        );
+      }
+
+      const emailAddr = (hub.getAttribute('data-email') || '').trim();
+      if (emailLink && emailAddr) {
+        const subject = 'DIGILENZERA Enquiry — ' + (serviceSelect.value || 'Website Project');
+        emailLink.setAttribute(
+          'href',
+          'mailto:' +
+            emailAddr +
+            '?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(message)
+        );
+      }
+    }
+
+    serviceSelect.addEventListener('change', function () {
+      syncServicePills();
+      syncChannelLinks();
+    });
+    if (noteInput) {
+      noteInput.addEventListener('input', syncChannelLinks);
+    }
+    syncServicePills();
+    syncChannelLinks();
+
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', async function () {
+        const message = buildMessage();
+        try {
+          await navigator.clipboard.writeText(message);
+          copyLabel.textContent = 'Copied!';
+          window.setTimeout(function () {
+            copyLabel.textContent = 'Copy Message';
+          }, 1800);
+        } catch {
+          copyLabel.textContent = 'Select & Copy Above';
+          window.setTimeout(function () {
+            copyLabel.textContent = 'Copy Message';
+          }, 1800);
+        }
+      });
+    }
+
+    if (copyEmailBtn && copyEmailLabel) {
+      copyEmailBtn.addEventListener('click', async function () {
+        const emailAddr = (copyEmailBtn.getAttribute('data-email-copy') || '').trim();
+        if (!emailAddr) return;
+        try {
+          await navigator.clipboard.writeText(emailAddr);
+          copyEmailLabel.textContent = 'Copied!';
+          window.setTimeout(function () {
+            copyEmailLabel.textContent = 'Copy Email';
+          }, 1800);
+        } catch {
+          copyEmailLabel.textContent = emailAddr;
+          window.setTimeout(function () {
+            copyEmailLabel.textContent = 'Copy Email';
+          }, 2400);
+        }
+      });
+    }
+  })();
+</script>

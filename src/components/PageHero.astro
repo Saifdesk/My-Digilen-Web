@@ -1,0 +1,52 @@
+---
+export interface Props {
+  eyebrow: string;
+  titlePrefix: string;
+  titleHighlight?: string;
+  description: string;
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  titlePrefix,
+  titleHighlight,
+  description,
+  compact = false,
+} = Astro.props;
+---
+
+<section
+  class={`bg-hero-friendly relative overflow-hidden border-b border-outline-variant ${
+    compact ? 'py-12 lg:py-16' : 'py-section-mobile lg:py-20'
+  }`}
+>
+  <div class="bg-light-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
+    <slot name="top" />
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class={`${Astro.slots.has('aside') ? 'lg:col-span-7' : 'lg:col-span-9'} flex flex-col items-start gap-gutter-md`}>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-outline font-mono text-[12px] tracking-wider uppercase text-accent shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
+        </span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+          {titlePrefix}{' '}
+          {titleHighlight && <span class="text-gradient-accent">{titleHighlight}</span>}
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+          {description}
+        </p>
+        <slot name="actions" />
+      </div>
+
+      {
+        Astro.slots.has('aside') && (
+          <div class="lg:col-span-5">
+            <slot name="aside" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

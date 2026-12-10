@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { fullProcessSteps } from '../data/process';
+---
+
+<BaseLayout
+  title="Our Process — DIGILENZERA"
+  description="See how DIGILENZERA takes your website from first conversation through planning, design, review, testing, launch, and post-launch support."
+>
+  <PageHero
+    eyebrow="How Every Project Works"
+    titlePrefix="Clear Stages."
+    titleHighlight="Zero Guesswork."
+    description="From your first WhatsApp message or call to launch and post-launch support, you always know exactly what stage your website is in."
+    compact={true}
+  />
+
+  <!-- 7-Stage Client Journey Timeline -->
+  <section class="bg-surface bg-light-grid py-section-mobile lg:py-section-desktop">
+    <div class="max-w-5xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
+      <ol class="flex flex-col gap-gutter-lg">
+        {
+          fullProcessSteps.map((step) => (
+            <li
+              data-reveal="up"
+              class="card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg lg:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start"
+            >
+              <div class="md:col-span-3 flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-md px-3.5 py-1.5 rounded-full bg-accent-container border border-accent/20 text-accent tabular-nums">
+                  {step.number}
+                </span>
+                <span class="font-label text-label-md text-on-surface-variant">
+                  {step.stageLabel}
+                </span>
+              </div>
+              <div class="md:col-span-9 flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-primary">{step.title}</h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Ready to Start Stage 01?"
+    description="Send us your initial project details and we will guide you through the next steps."
+  />
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import { getWhatsAppUrl } from '../config/site';
+
+const whatsappUrl = getWhatsAppUrl();
+---
+
+<div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-gutter-sm">
+  <button
+    id="back-to-top-btn"
+    type="button"
+    aria-label="Back to top"
+    class="btn-interactive hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-primary border border-outline shadow-md hover:bg-surface-container-low hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+  >
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  {
+    whatsappUrl && (
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with DIGILENZERA on WhatsApp"
+        class="btn-interactive inline-flex items-center gap-gutter-sm px-4 py-3 min-h-[44px] rounded-full bg-success text-on-success shadow-md hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-md hidden sm:inline">WhatsApp</span>
+      </a>
+    )
+  }
+</div>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('back-to-top-btn');
+    if (!btn) return;
+
+    function updateVisibility() {
+      if (window.scrollY > 300) {
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>

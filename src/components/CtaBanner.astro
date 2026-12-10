@@ -1,0 +1,57 @@
+---
+import Button from './Button.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title,
+  description,
+  primaryLabel = "Let's Discuss Your Project",
+  primaryHref = '/contact/',
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<section class="bg-cta-vibrant text-white relative overflow-hidden py-section-mobile lg:py-section-desktop border-t border-white/20">
+  <div class="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    data-reveal="up"
+    class="relative max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop text-center flex flex-col items-center gap-gutter-lg"
+  >
+    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 font-mono text-[12px] tracking-wider uppercase text-white">
+      <span class="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true"></span>
+      <span>Ready When You Are</span>
+    </span>
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance">
+      {title}
+    </h2>
+    <p class="font-body text-body-lg text-white/95 max-w-prose text-pretty">
+      {description}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+      <Button href={primaryHref} variant="white">
+        <span>{primaryLabel}</span>
+        {!secondaryLabel && (
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+            arrow_forward
+          </span>
+        )}
+      </Button>
+      {
+        secondaryLabel && secondaryHref && (
+          <Button href={secondaryHref} variant="dark-secondary">
+            <span>{secondaryLabel}</span>
+          </Button>
+        )
+      }
+    </div>
+  </div>
+</section>

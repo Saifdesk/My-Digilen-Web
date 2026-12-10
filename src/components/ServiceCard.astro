@@ -1,0 +1,59 @@
+---
+import type { ServiceItem } from '../data/services';
+
+export interface Props {
+  service: ServiceItem;
+  index?: number;
+}
+
+const { service, index = 0 } = Astro.props;
+const numLabel = String(index + 1).padStart(2, '0');
+---
+
+<article
+  data-reveal="card"
+  class="card-developer group relative overflow-hidden bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+>
+  <div
+    class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+    aria-hidden="true"
+  ></div>
+
+  <div class="flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between gap-2">
+      <div class="w-11 h-11 rounded-xl bg-accent-container border border-accent/20 text-accent flex items-center justify-center transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">
+          {service.icon}
+        </span>
+      </div>
+      <span class="font-mono text-mono-md text-on-surface-variant group-hover:text-accent transition-colors tabular-nums">
+        {numLabel} //
+      </span>
+    </div>
+    <h3 class="font-headline text-headline-sm text-primary">{service.title}</h3>
+    <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+      {service.shortDescription}
+    </p>
+  </div>
+
+  <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+    <a
+      href={`/services/#${service.id}`}
+      class="group/link inline-flex items-center gap-gutter-xs font-label text-label-md text-accent hover:text-accent-hover transition-all duration-150 active:opacity-80 py-1.5"
+    >
+      <span>Explore Details</span>
+      <span
+        class="material-symbols-outlined text-title-md transition-transform duration-150 group-hover/link:translate-x-1"
+        aria-hidden="true"
+      >
+        arrow_forward
+      </span>
+    </a>
+    <a
+      href={`/contact/?service=${encodeURIComponent(service.selectValue)}`}
+      class="font-mono text-[11.5px] px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-accent/50 hover:text-accent transition-colors"
+    >
+      Enquire
+    </a>
+  </div>
+</article>

@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+
+const approachPillars = [
+  {
+    number: '01',
+    title: 'Business Goals First',
+    description:
+      'Every section is planned around what your customers need to see first and how quickly they can reach you.',
+  },
+  {
+    number: '02',
+    title: 'Clarity Over Clutter',
+    description:
+      'Clean layouts, sharp typography, and balanced spacing instead of noisy popups or confusing visual bloat.',
+  },
+  {
+    number: '03',
+    title: 'Mobile-Ready Everywhere',
+    description:
+      'Designed deliberately for both phones and desktops so every visitor gets a smooth, readable experience.',
+  },
+  {
+    number: '04',
+    title: 'Clear Step-by-Step Work',
+    description:
+      'Simple milestones from our first conversation to launch keep you informed at every stage with zero guesswork.',
+  },
+];
+
+const coreValues = [
+  {
+    icon: 'verified',
+    title: 'Quality',
+    description: 'Clean craft across every headline, card, button, and mobile screen.',
+  },
+  {
+    icon: 'filter_none',
+    title: 'Simplicity',
+    description: 'Clear navigation and everyday language without confusing tech jargon.',
+  },
+  {
+    icon: 'lightbulb',
+    title: 'Creativity',
+    description: 'Fresh layouts tailored specifically to your business type and audience.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Transparency',
+    description: 'Honest scope, clear written quotes, and open communication throughout.',
+  },
+  {
+    icon: 'trending_up',
+    title: 'Continuous Improvement',
+    description: 'Always refining our speed, usability, and design standards on every build.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us — DIGILENZERA"
+  description="Learn about DIGILENZERA, our vision, mission, approach to practical website design, and core studio values."
+>
+  <PageHero
+    eyebrow="Website Design & Digital Studio"
+    titlePrefix="Practical Websites Built"
+    titleHighlight="Around Real Business Goals."
+    description="DIGILENZERA helps small and medium businesses, startups, and local brands replace outdated templates with clean, reliable websites customers can trust."
+  >
+    <div slot="aside" data-parallax="studio" class="will-change-transform">
+      <div class="rounded-2xl bg-surface border border-outline p-3 shadow-[0_20px_50px_-15px_rgba(0,119,230,0.16)]">
+        <img
+          src="/images/studio-workspace.webp"
+          alt="DIGILENZERA Studio Workspace"
+          width="1280"
+          height="720"
+          decoding="async"
+          class="w-full aspect-[16/9] object-cover rounded-xl"
+        />
+      </div>
+    </div>
+  </PageHero>
+
+  <!-- Who We Are -->
+  <section class="bg-surface bg-light-grid py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-4 flex flex-col items-start gap-gutter-xs" data-reveal="up">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] uppercase text-accent">
+          Studio Overview
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+          Who We <span class="text-gradient-accent">Are</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md max-w-prose" data-reveal="up" data-reveal-delay="1">
+        <p class="font-body text-body-lg text-on-surface text-pretty">
+          Many great businesses miss out on online customers simply because their website looks outdated, cluttered, or confusing on mobile. DIGILENZERA fixes that with clean, purposeful web design.
+        </p>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          We partner directly with small and medium businesses, startups, local shops, coaches, and growing companies in India and worldwide — pairing modern visual craft with clear wording so visitors instantly understand what you offer and how to reach you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="bg-surface-container-low py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      <article data-reveal="card" class="card-developer relative overflow-hidden bg-surface border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-md h-full">
+        <div class="w-11 h-11 rounded-xl bg-accent-container border border-accent/25 text-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-primary">Our Vision</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Make clean, trustworthy, business-ready websites accessible for growing companies — helping every brand show up confidently online.
+        </p>
+      </article>
+
+      <article data-reveal="card" data-reveal-delay="1" class="card-developer relative overflow-hidden bg-surface border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-md h-full">
+        <div class="w-11 h-11 rounded-xl bg-accent-container border border-accent/25 text-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flag</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-primary">Our Mission</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Design and build fast, mobile-friendly, goal-focused websites through honest communication, transparent stages, and sharp attention to usability.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="bg-surface py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-5 flex flex-col items-start gap-gutter-sm" data-reveal="up">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-container font-mono text-[12px] uppercase text-accent">
+          How We Think
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+          Our Approach to <span class="text-gradient-accent">Website Craft</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        {
+          approachPillars.map((pillar) => (
+            <div class="card-developer bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-accent">{pillar.number} //</span>
+              <h3 class="font-headline text-headline-sm text-primary">{pillar.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                {pillar.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Core Values -->
+  <section class="bg-surface-container-low py-section-mobile lg:py-section-desktop border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl flex flex-col items-start gap-gutter-sm" data-reveal="up">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[12px] uppercase text-accent">
+          Studio Principles
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary">
+          Our <span class="text-gradient-accent">Values</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg items-stretch">
+        {
+          coreValues.map((value, index) => {
+            const spanClasses =
+              index < 3
+                ? 'lg:col-span-2'
+                : index === 4
+                  ? 'sm:col-span-2 lg:col-span-3'
+                  : 'lg:col-span-3';
+            return (
+              <article
+                data-reveal="card"
+                data-reveal-delay={index % 3 === 0 ? undefined : String(index % 3)}
+                class={`card-developer bg-surface border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-sm h-full ${spanClasses}`}
+              >
+                <span class="w-10 h-10 rounded-xl bg-accent-container border border-accent/25 text-accent flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    {value.icon}
+                  </span>
+                </span>
+                <h3 class="font-title text-title-md text-primary pt-1">{value.title}</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">{value.description}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Ready to Build Your Website?"
+    description="Tell us about your business and what you want your website to achieve."
+  />
+</BaseLayout>

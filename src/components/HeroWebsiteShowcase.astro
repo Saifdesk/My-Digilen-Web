@@ -1,0 +1,204 @@
+---
+const showcaseTabs = [
+  {
+    id: 'business',
+    label: 'Business Site',
+    domain: 'vanguardadvisory.in',
+    tag: 'Corporate & Service Firms',
+    image: '/images/service-business.webp',
+    alt: 'Modern corporate business website design preview by DIGILENZERA',
+    href: '/our-work/corporate-business-website/',
+  },
+  {
+    id: 'fitness',
+    label: 'Gym & Fitness',
+    domain: 'ironbasefitness.in',
+    tag: 'Gyms, Coaches & Studios',
+    image: '/images/service-fitness.webp',
+    alt: 'Gym and fitness website design preview by DIGILENZERA',
+    href: '/our-work/gym-fitness-website/',
+  },
+  {
+    id: 'restaurant',
+    label: 'Cafe & Dining',
+    domain: 'verdantbistro.in',
+    tag: 'Restaurants & Cafes',
+    image: '/images/service-restaurant.webp',
+    alt: 'Restaurant and cafe website design preview by DIGILENZERA',
+    href: '/our-work/restaurant-cafe-website/',
+  },
+  {
+    id: 'portfolio',
+    label: 'Portfolio',
+    domain: 'atelierkora.in',
+    tag: 'Studios & Freelancers',
+    image: '/images/service-portfolio.webp',
+    alt: 'Creative portfolio website design preview by DIGILENZERA',
+    href: '/our-work/interior-design-studio-website/',
+  },
+];
+---
+
+<div class="relative py-6 sm:py-8 sm:px-3" data-parallax="hero">
+  <!-- Soft Friendly Ambient Glow -->
+  <div
+    class="pointer-events-none absolute -inset-3 rounded-3xl bg-[radial-gradient(circle_at_55%_45%,rgba(37,99,235,0.16),rgba(14,165,233,0.08)_50%,transparent_75%)] blur-xl"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Top-Right Friendly Pill Callout -->
+  <div
+    class="hidden sm:inline-flex items-center gap-2 absolute top-0 right-1 z-20 rounded-full bg-surface border border-outline shadow-[0_12px_28px_-8px_rgba(15,23,42,0.16)] px-3.5 py-2"
+    aria-hidden="true"
+  >
+    <span class="w-6 h-6 rounded-full bg-accent-container text-accent flex items-center justify-center">
+      <span class="material-symbols-outlined text-[15px]">devices</span>
+    </span>
+    <span class="font-label text-[12px] text-primary whitespace-nowrap">Desktop + Mobile Ready</span>
+  </div>
+
+  <!-- Main Interactive Browser Preview Deck -->
+  <div
+    id="hero-showcase-deck"
+    class="relative z-10 rounded-2xl bg-surface border border-outline shadow-[0_24px_56px_-18px_rgba(20,43,89,0.18)] dark:shadow-[0_24px_64px_-16px_rgba(0,140,255,0.28)] overflow-hidden flex flex-col"
+  >
+    <!-- Browser Window Header -->
+    <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      </div>
+
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-outline-variant font-mono text-[11px] text-on-surface-variant min-w-0 max-w-[65%]">
+        <span class="material-symbols-outlined text-[13px] text-success shrink-0" aria-hidden="true">lock</span>
+        <span id="hero-preview-domain" class="truncate">{showcaseTabs[0].domain}</span>
+      </div>
+
+      <span class="font-mono text-[10.5px] px-2.5 py-0.5 rounded-full bg-accent-container text-accent shrink-0">
+        CONCEPT
+      </span>
+    </div>
+
+    <!-- Clickable Industry Tabs -->
+    <div
+      class="px-3 py-2.5 bg-surface border-b border-outline-variant flex flex-wrap items-center gap-1.5"
+      role="tablist"
+      aria-label="Preview website categories"
+    >
+      {
+        showcaseTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-showcase-tab={tab.id}
+            data-domain={tab.domain}
+            data-tag={tab.tag}
+            data-image={tab.image}
+            data-alt={tab.alt}
+            data-href={tab.href}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={
+              idx === 0
+                ? 'hero-tab-btn px-3 py-1.5 rounded-full font-label text-[12px] bg-accent text-on-accent shadow-sm transition-all duration-150'
+                : 'hero-tab-btn px-3 py-1.5 rounded-full font-label text-[12px] bg-surface-container-low text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-150'
+            }
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Visual Screen Area -->
+    <div class="p-3 bg-surface-container-low/60">
+      <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface aspect-[16/10] relative">
+        <img
+          id="hero-preview-img"
+          src={showcaseTabs[0].image}
+          alt={showcaseTabs[0].alt}
+          width="1280"
+          height="714"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-full object-cover transition-opacity duration-200"
+        />
+      </div>
+    </div>
+
+    <!-- Preview Footer Action Strip -->
+    <div class="px-4 py-3 bg-surface border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 sm:pl-52">
+      <span id="hero-preview-tag" class="font-mono text-[11.5px] text-on-surface-variant">
+        {showcaseTabs[0].tag}
+      </span>
+      <a
+        id="hero-preview-link"
+        href={showcaseTabs[0].href}
+        class="group/preview inline-flex items-center gap-1 font-label text-[13px] text-accent hover:text-accent-hover transition-colors"
+      >
+        <span>Try Interactive Demo</span>
+        <span class="material-symbols-outlined text-[16px] transition-transform duration-150 group-hover/preview:translate-x-0.5" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Friendly Pill Callout -->
+  <div
+    class="hidden sm:inline-flex items-center gap-2 absolute bottom-0 left-1 z-20 rounded-full bg-surface border border-outline shadow-[0_12px_28px_-8px_rgba(15,23,42,0.16)] px-3.5 py-2"
+    aria-hidden="true"
+  >
+    <span class="w-6 h-6 rounded-full bg-success-container text-success flex items-center justify-center">
+      <span class="material-symbols-outlined text-[15px]">chat</span>
+    </span>
+    <span class="font-label text-[12px] text-primary whitespace-nowrap">WhatsApp &amp; Call Ready</span>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const buttons = Array.from(document.querySelectorAll('.hero-tab-btn'));
+    const domainEl = document.getElementById('hero-preview-domain');
+    const tagEl = document.getElementById('hero-preview-tag');
+    const imgEl = document.getElementById('hero-preview-img');
+    const linkEl = document.getElementById('hero-preview-link');
+    if (!buttons.length || !domainEl || !tagEl || !imgEl || !linkEl) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (other) {
+          other.setAttribute('aria-selected', 'false');
+          other.classList.remove('bg-accent', 'text-on-accent', 'shadow-sm');
+          other.classList.add(
+            'bg-surface-container-low',
+            'text-on-surface-variant',
+            'hover:text-primary',
+            'hover:bg-surface-container'
+          );
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove(
+          'bg-surface-container-low',
+          'text-on-surface-variant',
+          'hover:text-primary',
+          'hover:bg-surface-container'
+        );
+        btn.classList.add('bg-accent', 'text-on-accent', 'shadow-sm');
+
+        const nextDomain = btn.getAttribute('data-domain') || '';
+        const nextTag = btn.getAttribute('data-tag') || '';
+        const nextImg = btn.getAttribute('data-image') || '';
+        const nextAlt = btn.getAttribute('data-alt') || '';
+        const nextHref = btn.getAttribute('data-href') || '/our-work/';
+
+        domainEl.textContent = nextDomain;
+        tagEl.textContent = nextTag;
+        if (nextImg) imgEl.setAttribute('src', nextImg);
+        if (nextAlt) imgEl.setAttribute('alt', nextAlt);
+        linkEl.setAttribute('href', nextHref);
+      });
+    });
+  })();
+</script>

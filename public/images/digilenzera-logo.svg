@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 74 74" fill="none">
+  <style>
+    .f-left { fill: #042F5F; }
+    .f-top { fill: #008CFF; }
+    .f-bot { fill: #084B96; }
+    @media (prefers-color-scheme: dark) {
+      .f-left { fill: #1D63B8; }
+      .f-top { fill: #56C2FF; }
+      .f-bot { fill: #2B85EB; }
+    }
+  </style>
+  <path class="f-left" d="M18 18.5L40 32V66L18 81V18.5Z"/>
+  <path class="f-top" d="M18 18.5H49C71.5 18.5 84.5 32.5 84.5 50.5C84.5 53 84 55.5 81.8 58L65 47.6L40 32L18 18.5Z"/>
+  <path class="f-bot" d="M65 47.6L81.8 58C77 73.5 64 83.5 47.5 83.5H40V66L65 47.6Z"/>
+</svg>

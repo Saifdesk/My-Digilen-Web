@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Terms & Conditions — DIGILENZERA"
+  description="Terms and conditions governing the use of the DIGILENZERA website, concept portfolio showcase, and project enquiries."
+>
+  <section class="bg-hero-friendly bg-light-grid py-section-mobile lg:py-16 border-b border-outline-variant">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-md">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Terms & Conditions' },
+        ]}
+      />
+      <span class="font-mono text-mono-md text-accent">LEGAL / TERMS</span>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary">
+        Terms &amp; Conditions
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant">
+        Effective Date: December 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-section-mobile lg:py-section-desktop">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">1. Acceptance of Terms</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          By accessing and browsing the DIGILENZERA website, you agree to comply with these Terms &amp; Conditions. If you do not agree with any part of these terms, please discontinue use of this website.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">2. Informational Purpose &amp; Concept Projects</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          All content on this website is provided for general informational purposes to describe DIGILENZERA&rsquo;s website design services and workflow. Portfolio entries labeled &ldquo;Concept / Demo Project&rdquo; are demonstration concepts created to illustrate layout structure and design direction rather than live client endorsements.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">3. Project Enquiries &amp; Proposals</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Reaching out through our Contact page initiates an exploratory conversation and does not form a binding service contract. Any website design project begins only after both parties agree in writing on scope, deliverables, timeline, and pricing.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">4. Intellectual Property</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          The DIGILENZERA name, logo mark, page copy, layout designs, and concept showcase materials published on this site belong to DIGILENZERA unless otherwise noted. You may not copy, republish, or redistribute website materials for commercial reuse without prior written permission.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">5. External Links</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Where this website links to external communication platforms or third-party resources, DIGILENZERA is not responsible for the availability, content, or privacy practices of those external services.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">6. Limitation of Liability &amp; Updates</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          While we aim to keep all information accurate and accessible, this website is provided on an &ldquo;as-is&rdquo; basis without warranties of uninterrupted availability. We may update these Terms &amp; Conditions from time to time by publishing a revised version on this page. Questions may be directed through our{' '}
+          <a href="/contact/" class="text-accent underline hover:text-accent-hover">Contact page</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

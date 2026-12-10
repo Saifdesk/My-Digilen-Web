@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { faqs } from '../data/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQs — DIGILENZERA"
+  description="Clear answers about DIGILENZERA website design services, project requirements, pricing structure, timelines, mobile design, domains, and support."
+  extraSchema={faqSchema}
+>
+  <PageHero
+    eyebrow="Helpful Answers"
+    titlePrefix="Questions Businesses"
+    titleHighlight="Ask Before Starting."
+    description="Straightforward answers on website timelines, pricing structure, mobile responsiveness, content, domains, and post-launch support."
+    compact={true}
+  />
+
+  <!-- FAQ Accordion List -->
+  <section class="bg-surface bg-light-grid py-section-mobile lg:py-section-desktop">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop">
+      <FaqAccordion items={faqs} openFirst={true} />
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Still Have Questions?"
+    description="Reach out with your project details and we will be glad to clarify anything you need."
+  />
+</BaseLayout>

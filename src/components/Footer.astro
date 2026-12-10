@@ -1,0 +1,132 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import {
+  siteConfig,
+  hasConfiguredEmail,
+  hasConfiguredPhone,
+  getWhatsAppUrl,
+  getActiveSocialLinks,
+} from '../config/site';
+import { services } from '../data/services';
+
+const emailConfigured = hasConfiguredEmail();
+const phoneConfigured = hasConfiguredPhone();
+const whatsappUrl = getWhatsAppUrl();
+const socialLinks = getActiveSocialLinks();
+---
+
+<footer class="bg-surface-container-low text-on-surface border-t border-outline-variant">
+  <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop lg:pr-20 xl:pr-24 py-section-mobile lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+      <a href="/" class="flex items-center gap-2.5 w-fit group" aria-label="DIGILENZERA Home">
+        <BrandLogo size={32} class="group-hover:scale-105" />
+        <span class="font-headline text-[20px] font-bold text-primary tracking-tight">DIGILENZERA</span>
+      </a>
+      <p class="font-body text-body-sm text-on-surface-variant max-w-xs text-pretty">
+        Clean, mobile-ready websites built for businesses, gyms, restaurants, portfolios, and local brands.
+      </p>
+      {
+        socialLinks.length > 0 && (
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            {socialLinks.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-label text-label-md text-on-surface-variant hover:text-accent transition-colors duration-150"
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-primary">Quick Links</h2>
+      <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+        <li><a href="/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">Home</a></li>
+        <li><a href="/about/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">About Us</a></li>
+        <li><a href="/services/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">Services</a></li>
+        <li><a href="/our-work/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">Our Work</a></li>
+        <li><a href="/our-process/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">Our Process</a></li>
+        <li><a href="/faqs/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">FAQs</a></li>
+        <li><a href="/contact/" class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-primary">Website Services</h2>
+      <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+        {
+          services.map((service) => (
+            <li>
+              <a
+                href={`/services/#${service.id}`}
+                class="inline-block py-1.5 lg:py-0.5 hover:text-accent transition-colors"
+              >
+                {service.shortTitle}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-primary">Contact</h2>
+      <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+        {
+          emailConfigured && (
+            <li>
+              <a href={`mailto:${siteConfig.businessEmail}`} class="hover:text-accent transition-colors">
+                Email: {siteConfig.businessEmail}
+              </a>
+            </li>
+          )
+        }
+        {
+          whatsappUrl && (
+            <li>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition-colors"
+              >
+                WhatsApp: Chat with us
+              </a>
+            </li>
+          )
+        }
+        {
+          phoneConfigured && (
+            <li>
+              <a href={`tel:${siteConfig.phoneNumber.replace(/[^\d+]/g, '')}`} class="hover:text-accent transition-colors">
+                Phone: Call directly
+              </a>
+            </li>
+          )
+        }
+        <li>{siteConfig.businessLocation}</li>
+        <li class="pt-gutter-xs">
+          <a href="/contact/" class="group/link inline-flex items-center gap-gutter-xs text-accent hover:text-accent-hover font-label text-label-md transition-all duration-150 active:opacity-80">
+            <span>Discuss Your Project</span>
+            <span class="material-symbols-outlined text-title-md transition-transform duration-150 group-hover/link:translate-x-1" aria-hidden="true">arrow_forward</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-outline-variant bg-surface/60">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop pt-gutter-lg pb-24 sm:pb-20 lg:pb-gutter-lg lg:pr-48 flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+      <p>© 2026 {siteConfig.brandName}. All rights reserved.</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="/privacy-policy/" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="/terms-and-conditions/" class="hover:text-accent transition-colors">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

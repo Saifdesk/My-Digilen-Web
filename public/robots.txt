@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the Sitemap URL to your live production domain before uploading to Hostinger
+Sitemap: /sitemap-index.xml

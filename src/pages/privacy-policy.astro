@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig, hasConfiguredEmail } from '../config/site';
+
+const emailConfigured = hasConfiguredEmail();
+---
+
+<BaseLayout
+  title="Privacy Policy — DIGILENZERA"
+  description="Learn how DIGILENZERA handles business and project information shared directly via WhatsApp, phone, or email."
+>
+  <section class="bg-hero-friendly bg-light-grid py-section-mobile lg:py-16 border-b border-outline-variant">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-md">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Privacy Policy' },
+        ]}
+      />
+      <span class="font-mono text-mono-md text-accent">LEGAL / PRIVACY</span>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary">
+        Privacy Policy
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant">
+        Effective Date: December 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-section-mobile lg:py-section-desktop">
+    <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop flex flex-col gap-gutter-xl">
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">1. Overview</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          DIGILENZERA (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how this website handles information you voluntarily share when contacting us about website design services.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">2. Information You Share Directly</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          This static website does not run an online enquiry form or collect personal details automatically. When you contact us directly via WhatsApp, phone call, or email, we receive only the information you choose to share:
+        </p>
+        <ul class="list-disc pl-6 flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+          <li>Your name, business name, and direct contact details</li>
+          <li>Selected website service, project goals, and any brand materials you share</li>
+        </ul>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">3. How We Use Your Information</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Information shared during direct WhatsApp, phone, or email communication is used solely to discuss your project requirements, prepare a scope proposal, and collaborate on your website design. We do not sell, rent, or trade your personal details to third parties.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">4. External Communication Channels</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          When you initiate a conversation via external services such as WhatsApp, email, or social links (once configured), your messages are also governed by the privacy policies of those respective communication platforms.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">5. Cookies &amp; Analytics</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          This static website does not use advertising trackers, behavioral profiling, or third-party analytics cookies. Standard web server access logs maintained by our hosting provider may record basic technical request data (such as IP address, browser type, and requested URL) for security and reliability.
+        </p>
+      </article>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-primary">6. Data Retention &amp; Your Choices</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          We retain enquiry correspondence only as long as reasonably necessary to respond to your request or maintain active project communication. You may request access to, correction of, or deletion of your enquiry details at any time by contacting us through our{' '}
+          <a href="/contact/" class="text-accent underline hover:text-accent-hover">Contact page</a>
+          {
+            emailConfigured ? (
+              <>
+                {' '}
+                or via email at{' '}
+                <a
+                  href={`mailto:${siteConfig.businessEmail}`}
+                  class="text-accent underline hover:text-accent-hover"
+                >
+                  {siteConfig.businessEmail}
+                </a>
+                .
+              </>
+            ) : (
+              '.'
+            )
+          }
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
