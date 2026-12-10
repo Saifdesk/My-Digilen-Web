@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 // Configure your live production domain via PUBLIC_SITE_URL in .env before building for deployment.
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://digilenzera.example';
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://digilenzera.com';
 
 export default defineConfig({
   site: siteUrl,

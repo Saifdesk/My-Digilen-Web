@@ -34,7 +34,7 @@ function cleanEnv(value: string | undefined): string {
 export const siteConfig: SiteConfig = {
   brandName: 'DIGILENZERA',
   brandDescriptor: 'Website Design & Digital Solutions Studio',
-  websiteDomain: cleanEnv(import.meta.env.PUBLIC_SITE_URL) || 'https://digilenzera.example',
+  websiteDomain: cleanEnv(import.meta.env.PUBLIC_SITE_URL) || 'https://digilenzera.com',
   businessEmail: cleanEnv(import.meta.env.PUBLIC_CONTACT_EMAIL) || 'saifshaikh.tech@gmail.com',
   whatsappNumber: cleanEnv(import.meta.env.PUBLIC_WHATSAPP_NUMBER) || '+91 74987 84483',
   whatsappPrefillMessage:
